@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ziye Zhu — Mathematics × AI</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --paper: #faf9f6;
+    --paper-alt: #f2f0ea;
+    --accent: #7a3b2e;
+    --accent-soft: #b6684f;
+    --rule: #ddd8ce;
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --mono: 'SF Mono', Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--accent); }
+
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 28px; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(250,249,246,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+  }
+  nav .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px; padding-bottom: 14px;
+  }
+  nav .brand { font-family: var(--serif); font-weight: 700; font-size: 17px; letter-spacing: 0.02em; }
+  nav .links { display: flex; gap: 22px; font-size: 13.5px; }
+  nav .links a { color: var(--ink-soft); border-bottom: none; }
+  nav .links a:hover { color: var(--accent); }
+
+  /* hero */
+  header.hero { padding: 84px 0 56px; position: relative; overflow: hidden; }
+  .hero-motif {
+    position: absolute; right: -60px; top: -40px; width: 320px; height: 320px;
+    opacity: 0.55; pointer-events: none;
+  }
+  .kicker {
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent-soft); margin-bottom: 18px;
+  }
+  h1.name {
+    font-family: var(--serif); font-size: 46px; line-height: 1.15; margin: 0 0 14px;
+    letter-spacing: -0.01em;
+  }
+  .tagline {
+    font-size: 18px; color: var(--ink-soft); max-width: 560px; margin: 0 0 28px;
+  }
+  .tagline em { font-style: italic; color: var(--ink); }
+  .hero-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+  .hero-links a { color: var(--ink); border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+  .hero-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  section { padding: 44px 0; border-top: 1px solid var(--rule); }
+  section.no-rule { border-top: none; }
+  h2.section-title {
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent-soft); margin: 0 0 26px;
+  }
+
+  .about-body { font-size: 16.5px; color: var(--ink-soft); max-width: 620px; }
+  .about-body p { margin: 0 0 16px; }
+
+  .entry { padding: 22px 0; border-bottom: 1px dashed var(--rule); }
+  .entry:last-child { border-bottom: none; }
+  .entry-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 6px;
+  }
+  .entry-title { font-family: var(--serif); font-size: 19px; font-weight: 700; }
+  .entry-meta { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+  .entry-sub { font-size: 13.5px; color: var(--accent-soft); margin-bottom: 8px; font-style: italic; }
+  .entry-desc { font-size: 15px; color: var(--ink-soft); max-width: 640px; }
+  .entry-desc ul { margin: 8px 0 0; padding-left: 18px; }
+  .entry-desc li { margin-bottom: 6px; }
+
+  .now-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .now-item {
+    display: flex; gap: 14px; padding: 14px 16px; background: var(--paper-alt);
+    border-radius: 8px; border: 1px solid var(--rule);
+  }
+  .now-dot {
+    flex: none; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent-soft); margin-top: 7px;
+  }
+  .now-item h3 { margin: 0 0 4px; font-size: 15.5px; font-family: var(--serif); }
+  .now-item p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+  .skills-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    font-family: var(--mono); font-size: 12.5px; padding: 5px 11px;
+    border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-soft);
+    background: var(--paper-alt);
+  }
+
+  footer { padding: 40px 0 60px; }
+  footer .foot-row {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--ink-soft);
+  }
+  footer .foot-links { display: flex; gap: 18px; }
+
+  @media (max-width: 600px) {
+    h1.name { font-size: 34px; }
+    .hero-motif { display: none; }
+    header.hero { padding: 56px 0 40px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Z. Zhu</div>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#now">Now</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <svg class="hero-motif" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="160" cy="160" r="1" fill="none"/>
+      <path d="M20 160 C 20 80, 80 20, 160 20 C 240 20, 300 80, 300 160" stroke="#b6684f" stroke-width="1" opacity="0.5"/>
+      <path d="M40 200 Q 160 60 280 200" stroke="#b6684f" stroke-width="1" opacity="0.35"/>
+      <circle cx="160" cy="20" r="3" fill="#b6684f" opacity="0.6"/>
+      <circle cx="300" cy="160" r="3" fill="#b6684f" opacity="0.6"/>
+      <circle cx="40" cy="200" r="3" fill="#b6684f" opacity="0.6"/>
+      <circle cx="280" cy="200" r="3" fill="#b6684f" opacity="0.6"/>
+      <circle cx="160" cy="160" r="2" fill="#7a3b2e" opacity="0.4"/>
+    </svg>
+    <div class="kicker">Mathematics × AI — Research, Reasoning, Modeling</div>
+    <h1 class="name">Ziye (Lisa) Zhu</h1>
+    <p class="tagline">
+      I work at the intersection of <em>rigorous mathematics</em> and <em>modern AI</em> — building
+      and validating models of complex, uncertain systems, and increasingly drawn to how formal
+      reasoning and probabilistic computation shape the systems we trust.
+    </p>
+    <div class="hero-links">
+      <a href="mailto:ziyez@uw.edu">ziyez@uw.edu</a>
+      <a href="https://www.linkedin.com/in/ziye-zhu" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="no-rule">
+  <div class="wrap">
+    <h2 class="section-title">About</h2>
+    <div class="about-body">
+      <p>
+        I'm a Master's student in Computational &amp; Applied Mathematics at the University of
+        Washington, and a graduate of Wesleyan University (B.A. Mathematics, Thesis Honors). My
+        training is in dynamical systems, statistics, and optimization — the kind of mathematics
+        that asks what structure survives under transformation, and how to prove it.
+      </p>
+      <p>
+        More recently, I've been applying that same instinct — build a model, validate it
+        rigorously, ask what breaks it — to problems in quantitative modeling and, increasingly,
+        to the mathematical foundations underneath modern AI: probabilistic computation, formal
+        verification, and how we build systems whose reasoning we can actually trust.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <h2 class="section-title">Research &amp; Projects</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Honors Thesis — Ergodic Theory</div>
+        <div class="entry-meta">Wesleyan University · 2024–2025</div>
+      </div>
+      <div class="entry-sub">Dynamical systems · measure-theoretic structure</div>
+      <div class="entry-desc">
+        Structured a year-long, open-ended research problem into a defined thesis, unifying two
+        theoretical frameworks to characterize a previously unformalized structure in dynamical
+        systems. Presented the work through weekly proof discussions and a departmental talk.
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Statistical Modeling of Complex Systems</div>
+        <div class="entry-meta">2025 – Present</div>
+      </div>
+      <div class="entry-sub">Python · systematic signal research · out-of-sample validation</div>
+      <div class="entry-desc">
+        A series of independent projects applying rigorous, hypothesis-driven modeling to
+        noisy, high-dimensional systems — using financial markets as the testing ground.
+        <ul>
+          <li>Built and validated a systematic allocation framework across 11 market signals, using out-of-sample stress-testing rather than in-sample fit to judge results.</li>
+          <li>Replicated and extended commodity carry strategies across energy &amp; chemical futures, integrating multiple independent data sources and running parameter sensitivity analysis to separate genuine signal from overfitting.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Quantitative Investment Research</div>
+        <div class="entry-meta">Lenovo Capital &amp; Incubator Group · 2025</div>
+      </div>
+      <div class="entry-sub">Applied research · pre-IPO valuation modeling</div>
+      <div class="entry-desc">
+        Built multi-factor valuation and regulatory-risk models to evaluate pre-IPO companies,
+        and comparative frameworks to assess cross-exchange listing feasibility.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="now">
+  <div class="wrap">
+    <h2 class="section-title">Currently Exploring</h2>
+    <div class="now-grid">
+      <div class="now-item">
+        <div class="now-dot"></div>
+        <div>
+          <h3>Formalized mathematics in Lean</h3>
+          <p>Prompted by the launch of the Palomar registry, thinking through what it would take to formalize the core theorem of my honors thesis — starting small, scoped to one result rather than the whole proof.</p>
+        </div>
+      </div>
+      <div class="now-item">
+        <div class="now-dot"></div>
+        <div>
+          <h3>Probabilistic computation &amp; generative modeling</h3>
+          <p>Reading into diffusion-based language models and parallel decoding — the connection between denoising stochastic processes and the invariant-measure, mixing-time ideas from my dynamical systems background.</p>
+        </div>
+      </div>
+      <div class="now-item">
+        <div class="now-dot"></div>
+        <div>
+          <h3>AI methods in measurement &amp; assessment</h3>
+          <p>Curious about how AI/ML techniques are reshaping psychometrics — evaluating model behavior with the same rigor classically applied to human measurement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-row">
+      <span class="pill">Python</span>
+      <span class="pill">R</span>
+      <span class="pill">MATLAB</span>
+      <span class="pill">Mathematical Statistics</span>
+      <span class="pill">Optimization</span>
+      <span class="pill">Dynamical Systems</span>
+      <span class="pill">PDEs</span>
+      <span class="pill">Machine Learning</span>
+      <span class="pill">Numerical Methods</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="about-body">
+      <p>
+        I'm always glad to talk about dynamical systems, formal verification, probabilistic
+        modeling, or anything at the boundary of math and AI research. Reach me at
+        <a href="mailto:ziyez@uw.edu">ziyez@uw.edu</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div>Ziye Zhu · Seattle, WA</div>
+      <div class="foot-links">
+        <a href="mailto:ziyez@uw.edu">Email</a>
+        <a href="https://www.linkedin.com/in/ziye-zhu" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
