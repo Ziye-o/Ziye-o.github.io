@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Futures Hedging — Ziye Zhu</title>
+<meta name="description" content="Static OLS, rolling OLS and EWMA hedge ratios for an S&P 500 position hedged with index futures, compared on effectiveness, turnover and cost.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dynamic Futures Hedging — Ziye Zhu">
+<meta property="og:description" content="Static OLS, rolling OLS and EWMA hedge ratios for an S&P 500 position hedged with index futures, compared on effectiveness, turnover and cost.">
+<meta property="og:image" content="https://ziye-o.github.io/assets/img/hedge-ratios.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Ziye Zhu</a>
+    <div class="nav-links">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="cv" href="../assets/Ziye_Zhu_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap narrow">
+  <div class="crumb"><a href="../index.html#work">← All projects</a></div>
+  <header class="p-hero">
+    <p class="eyebrow">Quant research · Risk management</p>
+    <h1>Dynamic Futures Hedging</h1>
+    <p class="lede">You hold an S&amp;P 500 position and want to hedge it with index futures. How many contracts? A fixed ratio, one re-estimated on a rolling window, or one that tracks volatility in real time? I compared all three on risk reduction and on what they cost to run.</p>
+    <div class="meta-row"><div><b>Instruments</b>SPY vs. E-mini S&amp;P 500 futures (ES)</div><div><b>Data</b>Daily, 2018–2026</div><div><b>Methods</b>OLS · rolling OLS · EWMA covariance</div></div>
+    <div class="hero-actions"><a class="btn primary" href="https://github.com/Ziye-o/erdos-project" target="_blank" rel="noopener">Code &amp; notebook</a></div>
+  </header>
+  <div class="kpis"><div class="kpi"><div class="v">19.5% → 4.6%</div><div class="l">Annualized volatility, unhedged vs. static hedge</div></div><div class="kpi"><div class="v">94.4%</div><div class="l">Variance reduction, static OLS hedge</div></div><div class="kpi"><div class="v">0.98</div><div class="l">Estimated static hedge ratio (R² 0.944)</div></div><div class="kpi"><div class="v">0 vs 0.48%</div><div class="l">Avg. turnover, static vs. EWMA</div></div></div>
+  <article class="prose">
+
+<h2>Setup</h2>
+<p>With daily log returns for the spot position and the futures, the hedged return is</p>
+<div class="eq">r_hedged(t) = r_spot(t) − h(t) · r_futures(t)</div>
+<p>and the job is to choose the hedge ratio <code>h(t)</code>. I compared three estimators:</p>
+<ul>
+<li><strong>Static OLS:</strong> one regression slope over the full sample (h ≈ 0.98).</li>
+<li><strong>Rolling OLS:</strong> slope re-estimated on a trailing window (20, 60 and 120 days tested).</li>
+<li><strong>EWMA:</strong> covariance / variance from exponentially weighted moments, reacting fastest to regime changes.</li>
+</ul>
+<figure><div class="plate"><img src="../assets/img/hedge-ratios.png" alt="Hedge ratios over time for three methods" loading="lazy"></div><figcaption>Estimated hedge ratios over time. The dynamic estimators move a lot — especially EWMA around volatility spikes.</figcaption></figure>
+
+<h2>Results</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Method</th><th>Ann. vol</th><th>Hedge effectiveness</th><th>Max DD</th><th>Avg. turnover</th></tr></thead><tbody><tr><td>Unhedged</td><td>19.55%</td><td>—</td><td>−36.5%</td><td>—</td></tr><tr class="hl"><td>Static OLS</td><td>4.64%</td><td>94.37%</td><td>−12.3%</td><td>0.000</td></tr><tr><td>Rolling OLS (60d)</td><td>4.71%</td><td>94.20%</td><td>−13.1%</td><td>0.0028</td></tr><tr><td>EWMA</td><td>4.75%</td><td>94.10%</td><td>−14.3%</td><td>0.0048</td></tr></tbody></table></div>
+<figure><div class="plate"><img src="../assets/img/hedge-vol.png" alt="Volatility comparison bar chart" loading="lazy"></div><figcaption>Annualized volatility: every hedge removes roughly three-quarters of it.</figcaption></figure>
+
+<div class="callout">
+<h3>The takeaway</h3>
+<p>The dynamic hedges look more sophisticated but didn't earn their keep here: all three cut risk by ~94%, and the adaptive ones did it with more trading. Once turnover is charged, the static hedge is at least as good. The spot–futures relationship for a liquid index is stable enough that estimation noise outweighs adaptivity. Window sensitivity (20/60/120 days) confirmed it: shorter windows raised turnover without improving effectiveness.</p>
+</div>
+
+<h2>Where it breaks</h2>
+<ul>
+<li>SPY and ES track the same index, so basis risk is small. The conclusion would likely flip for a cross-hedge (e.g. a sector portfolio or single stock hedged with index futures), where the relationship genuinely drifts.</li>
+<li>Roll costs and margin are not modeled.</li>
+</ul>
+
+  </article>
+  <div class="next">
+    <div><span>Previous</span><a href="china-factor-replication.html">Size and Value in China — Replication & Extension</a></div>
+    <div style="text-align:right"><span>Next</span><a href="adaptive-therapy.html">Drug Resistance Under Adaptive Chemotherapy</a></div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ziye Zhu · Seattle, WA</span>
+    <span><a href="https://github.com/Ziye-o" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ziye-zhu" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:ziyez@uw.edu">Email</a></span>
+  </div>
+</footer>
+</body>
+</html>

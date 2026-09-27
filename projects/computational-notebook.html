@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computational Notebook: PDEs to Stochastic Control — Ziye Zhu</title>
+<meta name="description" content="Four numerical studies: quantum oscillator eigenproblems, a 2-D vorticity solver, FFT/Chebyshev reaction–diffusion, and a Hamilton–Jacobi–Bellman solver.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Computational Notebook: PDEs to Stochastic Control — Ziye Zhu">
+<meta property="og:description" content="Four numerical studies: quantum oscillator eigenproblems, a 2-D vorticity solver, FFT/Chebyshev reaction–diffusion, and a Hamilton–Jacobi–Bellman solver.">
+<meta property="og:image" content="https://ziye-o.github.io/assets/img/cn-spiral.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Ziye Zhu</a>
+    <div class="nav-links">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="cv" href="../assets/Ziye_Zhu_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap narrow">
+  <div class="crumb"><a href="../index.html#work">← All projects</a></div>
+  <header class="p-hero">
+    <p class="eyebrow">Scientific computing · Numerical analysis</p>
+    <h1>Computational Notebook: PDEs to Stochastic Control</h1>
+    <p class="lede">Four numerical experiments, each built to cross-check itself: solve the same problem two or three different ways, then explain exactly where and why the answers differ.</p>
+    <div class="meta-row"><div><b>Topics</b>Eigenproblems · Navier–Stokes · reaction–diffusion · HJB</div><div><b>Stack</b>Python · NumPy · SciPy (sparse, FFT, solve_ivp)</div></div>
+    <div class="hero-actions"><a class="btn primary" href="https://github.com/Ziye-o/Computational-Notebook" target="_blank" rel="noopener">Notebook</a></div>
+  </header>
+  <div class="kpis"><div class="kpi"><div class="v">4</div><div class="l">Independent numerical studies</div></div><div class="kpi"><div class="v">3</div><div class="l">Linear-algebra backends compared on one PDE</div></div><div class="kpi"><div class="v">4096</div><div class="l">Unknowns in the 64×64 periodic grid</div></div></div>
+  <article class="prose">
+
+<h2>1 · Quantum harmonic oscillator</h2>
+<p>The eigenvalue problem solved two ways: a <strong>shooting method</strong> (treat it as a boundary-value ODE and search for energies that decay at the boundary) and a <strong>finite-difference</strong> discretization solved with linear algebra. They agree in the interior; the notebook works through why they diverge near the truncated boundary — each method imposes the artificial "box" condition differently.</p>
+
+<h2>2 · 2-D vorticity–streamfunction (Navier–Stokes)</h2>
+<div class="eq">ω_t + u·ω_x + v·ω_y = ν·Δω,     Δψ = ω</div>
+<p>Solved on a periodic domain with a <strong>Fourier spectral method</strong>, and cross-checked against sparse direct solves and LU factorization of the finite-difference Laplacian. Consistent discretization should give the same flow regardless of backend — and it does.</p>
+<figure><div class="plate"><img src="../assets/img/cn-vorticity.png" alt="Vorticity field snapshots" loading="lazy"></div><figcaption>A vorticity blob advected and diffused over time (spectral solver).</figcaption></figure>
+
+<h2>3 · Reaction–diffusion with FFT and Chebyshev methods</h2>
+<p>A two-component λ–ω system that forms rotating spirals from simple local rules. Periodic boundaries use FFTs; Dirichlet boundaries use Chebyshev collocation — the right spectral basis depends on the boundary.</p>
+<figure><div class="plate"><img src="../assets/img/cn-spiral.png" alt="Reaction-diffusion spiral patterns" loading="lazy"></div><figcaption>Spiral waves emerging over time.</figcaption></figure>
+
+<h2>4 · Hamilton–Jacobi–Bellman solver</h2>
+<p>A stochastic-control value function on a double-well potential: solve the HJB PDE, recover the optimal control, and see how control reshapes the effective potential — the same machinery behind optimal execution and portfolio control problems.</p>
+<figure><div class="plate"><img src="../assets/img/cn-hjb.png" alt="HJB solution panels" loading="lazy"></div><figcaption>Double-well potential, value function, optimal control and perturbed potential.</figcaption></figure>
+
+  </article>
+  <div class="next">
+    <div><span>Previous</span><a href="adaptive-therapy.html">Drug Resistance Under Adaptive Chemotherapy</a></div>
+    <div style="text-align:right"><span>Next</span><a href="cross-anomaly-allocation.html">Cross-Anomaly Allocation with Signal-Based Selection</a></div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ziye Zhu · Seattle, WA</span>
+    <span><a href="https://github.com/Ziye-o" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ziye-zhu" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:ziyez@uw.edu">Email</a></span>
+  </div>
+</footer>
+</body>
+</html>

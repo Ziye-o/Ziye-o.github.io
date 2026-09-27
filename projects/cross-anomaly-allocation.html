@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cross-Anomaly Allocation with Signal-Based Selection — Ziye Zhu</title>
+<meta name="description" content="Monthly rotation across 11 equity anomaly spreads, validated with walk-forward parameter selection, sensitivity grids and overfitting diagnostics.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cross-Anomaly Allocation with Signal-Based Selection — Ziye Zhu">
+<meta property="og:description" content="Monthly rotation across 11 equity anomaly spreads, validated with walk-forward parameter selection, sensitivity grids and overfitting diagnostics.">
+<meta property="og:image" content="https://ziye-o.github.io/assets/img/anomaly-walkforward.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Ziye Zhu</a>
+    <div class="nav-links">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="cv" href="../assets/Ziye_Zhu_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap narrow">
+  <div class="crumb"><a href="../index.html#work">← All projects</a></div>
+  <header class="p-hero">
+    <p class="eyebrow">Quant research · CFRM 522, University of Washington</p>
+    <h1>Cross-Anomaly Allocation with Signal-Based Selection</h1>
+    <p class="lede">Can recent performance tell you which equity anomalies to hold next month? A monthly rotation strategy across 11 long–short anomaly spreads — and a careful look at how much of the backtest survives honest validation.</p>
+    <div class="meta-row"><div><b>Data</b>11 anomaly spreads, 1974–2016 (516 months)</div><div><b>Stack</b>Python · pandas · NumPy · matplotlib</div><div><b>Date</b>March 2026</div></div>
+    <div class="hero-actions"><a class="btn primary" href="https://github.com/Ziye-o/Cross-Anomaly-Allocation-with-Signal-Based-Selection-and-Risk-Adjustment" target="_blank" rel="noopener">Code &amp; notebooks</a></div>
+  </header>
+  <div class="kpis"><div class="kpi"><div class="v">0.72</div><div class="l">Walk-forward OOS Sharpe, net of 20 bp costs</div></div><div class="kpi"><div class="v">0.91</div><div class="l">Best full-sample Sharpe (Top-5 + inverse vol)</div></div><div class="kpi"><div class="v">33</div><div class="l">Out-of-sample test blocks</div></div><div class="kpi"><div class="v">73%</div><div class="l">Share of OOS blocks with positive Sharpe</div></div></div>
+  <article class="prose">
+
+<h2>The question</h2>
+<p>Academic anomalies — accruals, asset growth, momentum, profitability, issuance and others — each earn a long–short spread, but their performance comes and goes. If anomaly returns are <strong>persistent at the anomaly level</strong>, a strategy that tilts toward recently strong anomalies should beat a static equal-weight mix. The work is in showing whether that holds without fooling yourself.</p>
+
+<h2>Setup, fixed before any backtest</h2>
+<ul>
+<li><strong>Universe:</strong> 11 long–short spreads (Accrual, Asset Growth, Composite Issuance, Distress, GP, Investment-to-Assets, Momentum, NOA, O-Score, ROA, Stock Issuance). The raw panel starts in 1963; I restricted analysis to 1974 onward after a missingness audit showed thin early coverage (Distress was ~20% missing).</li>
+<li><strong>Objective:</strong> maximize out-of-sample Sharpe <em>net</em> of 20 bp transaction costs.</li>
+<li><strong>Timing:</strong> signals use data through month <em>t</em>; returns are earned in <em>t</em>+1. Monthly rebalance, no look-ahead.</li>
+</ul>
+<p>The signal is a rolling standardized mean of each anomaly's past returns:</p>
+<div class="eq">z(i,t) = mean(r[i, t-L .. t-1]) / std(r[i, t-L .. t-1])     (L = lookback in months)</div>
+
+<h2>Step 1 — Is the signal informative at all?</h2>
+<p>Before building a portfolio I tested the signal on its own. The monthly rank information coefficient between signal and next-month spread return averaged <strong>0.047</strong>, positive in <strong>55%</strong> of months — weak but real, and noisy enough that portfolio construction and risk control would matter.</p>
+
+<h2>Step 2 — Strategy vs. benchmarks</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Strategy</th><th>Ann. return</th><th>Ann. vol</th><th>Sharpe</th><th>Max DD</th><th>Turnover</th></tr></thead><tbody><tr><td>Equal weight (EW)</td><td>5.70%</td><td>7.21%</td><td>0.790</td><td>−21.1%</td><td>0.00</td></tr><tr><td>Inverse volatility</td><td>5.10%</td><td>5.96%</td><td>0.857</td><td>−12.3%</td><td>0.07</td></tr><tr><td>Top-5 by signal</td><td>8.19%</td><td>9.95%</td><td>0.824</td><td>−32.0%</td><td>0.27</td></tr><tr class="hl"><td>Top-5 + inverse vol</td><td>7.75%</td><td>8.51%</td><td>0.911</td><td>−26.8%</td><td>0.33</td></tr><tr><td>Long top-5 / short bottom-5</td><td>5.62%</td><td>12.05%</td><td>0.466</td><td>−38.6%</td><td>0.55</td></tr></tbody></table></div>
+<p>Selection adds return; inverse-volatility weighting gives back some of it for much lower risk. The long–short version is clearly worse — the signal is better at picking winners than at identifying losers.</p>
+<figure><div class="plate"><img src="../assets/img/anomaly-cumulative.png" alt="Cumulative performance of five anomaly allocation strategies" loading="lazy"></div><figcaption>Cumulative growth of $1 across strategies, 1974–2016. The top-K strategies grow fastest but also show the sharpest boom–bust episodes.</figcaption></figure>
+
+<h3>Is it just redundant factors?</h3>
+<p>Several anomaly spreads form highly correlated clusters. Dropping the three most redundant spreads, the Top-5 + inverse-vol strategy still earned a Sharpe of <strong>0.965</strong> with max drawdown <strong>−15.6%</strong> — so the result is not an artifact of one correlated cluster.</p>
+
+<h2>Step 3 — The honest number: walk-forward</h2>
+<p>Full-sample results implicitly pick the best lookback <em>L</em> and portfolio size <em>K</em> using the future. To remove that, I re-selected (<em>L</em>, <em>K</em>) every year using only an expanding training window, then applied it to the next year.</p>
+<figure><div class="plate"><img src="../assets/img/anomaly-walkforward.png" alt="Walk-forward out-of-sample cumulative return" loading="lazy"></div><figcaption>Walk-forward out-of-sample growth of $1, 1984–2016, with parameters re-chosen each year from past data only.</figcaption></figure>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Ann. return</th><th>Ann. vol</th><th>Sharpe</th><th>Max DD</th></tr></thead><tbody><tr><td>Walk-forward OOS, gross</td><td>6.33%</td><td>8.15%</td><td>0.776</td><td>−22.4%</td></tr><tr class="hl"><td>Walk-forward OOS, net of costs</td><td>5.86%</td><td>8.16%</td><td>0.719</td><td>−22.7%</td></tr></tbody></table></div>
+
+<h2>Step 4 — Where it breaks</h2>
+<figure><div class="plate"><img src="../assets/img/anomaly-oos-blocks.png" alt="Out-of-sample Sharpe by test block" loading="lazy"></div><figcaption>Sharpe ratio in each of the 33 one-year out-of-sample blocks. Most are positive; the early 2000s are the clear weak spot.</figcaption></figure>
+<div class="callout">
+<h3>What I'd tell a PM</h3>
+<ul>
+<li><strong>Parameter decay is large.</strong> The chosen (<em>L</em>, <em>K</em>) averaged Sharpe 1.24 in training and 0.74 in the following year. The out-of-sample/in-sample ratio (~0.7) is in line with what the literature reports for allocation strategies — expect it.</li>
+<li><strong>The best lookback moves.</strong> Walk-forward picked L = 54 in the mid-1980s and L = 12–18 afterward: anomaly persistence is not a constant.</li>
+<li><strong>Costs matter linearly.</strong> Each extra 10 bp of cost removes about 0.027 of Sharpe at this turnover.</li>
+<li><strong>A faster signal isn't free.</strong> An EWMA z-score raised Sharpe from 0.53 to 0.64 in one specification but nearly doubled turnover (21% → 40%).</li>
+</ul>
+</div>
+<figure><div class="plate"><img src="../assets/img/anomaly-decay.png" alt="Train vs out-of-sample Sharpe and winner decay" loading="lazy"></div><figcaption>Left: training vs. out-of-sample Sharpe of the selected parameters each year. Right: the decay, year by year.</figcaption></figure>
+
+<h2>What's next</h2>
+<p>Screening the 11 anomalies down to a smaller, less correlated core of 2–3, to test whether concentration can keep the out-of-sample Sharpe while cutting turnover.</p>
+
+  </article>
+  <div class="next">
+    <div><span>Previous</span><a href="computational-notebook.html">Computational Notebook: PDEs to Stochastic Control</a></div>
+    <div style="text-align:right"><span>Next</span><a href="china-factor-replication.html">Size and Value in China — Replication & Extension</a></div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ziye Zhu · Seattle, WA</span>
+    <span><a href="https://github.com/Ziye-o" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ziye-zhu" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:ziyez@uw.edu">Email</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -3,232 +3,308 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ziye Zhu — Mathematics × AI</title>
-<style>
-  :root {
-    --ink: #1a1a1a;
-    --ink-soft: #4a4a4a;
-    --paper: #faf9f6;
-    --paper-alt: #f2f0ea;
-    --accent: #7a3b2e;
-    --accent-soft: #b6684f;
-    --rule: #ddd8ce;
-    --serif: Georgia, 'Times New Roman', serif;
-    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-    --mono: 'SF Mono', Menlo, Consolas, monospace;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
-  a:hover { border-bottom-color: var(--accent); }
-
-  .wrap { max-width: 780px; margin: 0 auto; padding: 0 28px; }
-
-  /* nav */
-  nav {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(250,249,246,0.92);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--rule);
-  }
-  nav .wrap {
-    display: flex; align-items: center; justify-content: space-between;
-    padding-top: 14px; padding-bottom: 14px;
-  }
-  nav .brand { font-family: var(--serif); font-weight: 700; font-size: 17px; letter-spacing: 0.02em; }
-  nav .links { display: flex; gap: 22px; font-size: 13.5px; }
-  nav .links a { color: var(--ink-soft); border-bottom: none; }
-  nav .links a:hover { color: var(--accent); }
-
-  /* hero */
-  header.hero { padding: 84px 0 56px; position: relative; overflow: hidden; }
-  .hero-motif {
-    position: absolute; right: -60px; top: -40px; width: 320px; height: 320px;
-    opacity: 0.55; pointer-events: none;
-  }
-  .kicker {
-    font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--accent-soft); margin-bottom: 18px;
-  }
-  h1.name {
-    font-family: var(--serif); font-size: 46px; line-height: 1.15; margin: 0 0 14px;
-    letter-spacing: -0.01em;
-  }
-  .tagline {
-    font-size: 18px; color: var(--ink-soft); max-width: 560px; margin: 0 0 28px;
-  }
-  .tagline em { font-style: italic; color: var(--ink); }
-  .hero-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
-  .hero-links a { color: var(--ink); border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
-  .hero-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-
-  section { padding: 44px 0; border-top: 1px solid var(--rule); }
-  section.no-rule { border-top: none; }
-  h2.section-title {
-    font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--accent-soft); margin: 0 0 26px;
-  }
-
-  .about-body { font-size: 16.5px; color: var(--ink-soft); max-width: 620px; }
-  .about-body p { margin: 0 0 16px; }
-
-  .entry { padding: 22px 0; border-bottom: 1px dashed var(--rule); }
-  .entry:last-child { border-bottom: none; }
-  .entry-head {
-    display: flex; justify-content: space-between; align-items: baseline;
-    gap: 16px; flex-wrap: wrap; margin-bottom: 6px;
-  }
-  .entry-title { font-family: var(--serif); font-size: 19px; font-weight: 700; }
-  .entry-meta { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
-  .entry-sub { font-size: 13.5px; color: var(--accent-soft); margin-bottom: 8px; font-style: italic; }
-  .entry-desc { font-size: 15px; color: var(--ink-soft); max-width: 640px; }
-  .entry-desc ul { margin: 8px 0 0; padding-left: 18px; }
-  .entry-desc li { margin-bottom: 6px; }
-
-  .now-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-  .now-item {
-    display: flex; gap: 14px; padding: 14px 16px; background: var(--paper-alt);
-    border-radius: 8px; border: 1px solid var(--rule);
-  }
-  .now-dot {
-    flex: none; width: 8px; height: 8px; border-radius: 50%;
-    background: var(--accent-soft); margin-top: 7px;
-  }
-  .now-item h3 { margin: 0 0 4px; font-size: 15.5px; font-family: var(--serif); }
-  .now-item p { margin: 0; font-size: 14px; color: var(--ink-soft); }
-
-  .skills-row { display: flex; flex-wrap: wrap; gap: 10px; }
-  .pill {
-    font-family: var(--mono); font-size: 12.5px; padding: 5px 11px;
-    border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-soft);
-    background: var(--paper-alt);
-  }
-
-  footer { padding: 40px 0 60px; }
-  footer .foot-row {
-    display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--ink-soft);
-  }
-  footer .foot-links { display: flex; gap: 18px; }
-
-  @media (max-width: 600px) {
-    h1.name { font-size: 34px; }
-    .hero-motif { display: none; }
-    header.hero { padding: 56px 0 40px; }
-  }
-</style>
+<title>Ziye (Lisa) Zhu — Quantitative Research &amp; Applied Mathematics</title>
+<meta name="description" content="Ziye (Lisa) Zhu — M.S. Applied Mathematics, University of Washington. Quantitative research, statistical modeling and scientific computing, validated out of sample.">
+<meta name="author" content="Ziye Zhu">
+<link rel="canonical" href="https://ziye-o.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ziye (Lisa) Zhu — Quantitative Research &amp; Applied Mathematics">
+<meta property="og:description" content="Models built from real data and tested the way a proof gets tested: out of sample, with the failure modes written down.">
+<meta property="og:url" content="https://ziye-o.github.io/">
+<meta property="og:image" content="https://ziye-o.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Ziye Zhu","alternateName":"Lisa Zhu","url":"https://ziye-o.github.io/","email":"mailto:ziyez@uw.edu","alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Washington"},{"@type":"CollegeOrUniversity","name":"Wesleyan University"}],"sameAs":["https://github.com/Ziye-o","https://www.linkedin.com/in/ziye-zhu"]}
+</script>
 </head>
 <body>
 
-<nav>
+<nav class="nav" aria-label="Main">
   <div class="wrap">
-    <div class="brand">Z. Zhu</div>
-    <div class="links">
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#now">Now</a>
+    <a class="brand" href="#top">Ziye Zhu</a>
+    <div class="nav-links">
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#background">Background</a>
       <a href="#contact">Contact</a>
+      <a class="cv" href="assets/Ziye_Zhu_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
     </div>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="wrap">
-    <svg class="hero-motif" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="160" cy="160" r="1" fill="none"/>
-      <path d="M20 160 C 20 80, 80 20, 160 20 C 240 20, 300 80, 300 160" stroke="#b6684f" stroke-width="1" opacity="0.5"/>
-      <path d="M40 200 Q 160 60 280 200" stroke="#b6684f" stroke-width="1" opacity="0.35"/>
-      <circle cx="160" cy="20" r="3" fill="#b6684f" opacity="0.6"/>
-      <circle cx="300" cy="160" r="3" fill="#b6684f" opacity="0.6"/>
-      <circle cx="40" cy="200" r="3" fill="#b6684f" opacity="0.6"/>
-      <circle cx="280" cy="200" r="3" fill="#b6684f" opacity="0.6"/>
-      <circle cx="160" cy="160" r="2" fill="#7a3b2e" opacity="0.4"/>
-    </svg>
-    <div class="kicker">Mathematics × AI — Research, Reasoning, Modeling</div>
-    <h1 class="name">Ziye (Lisa) Zhu</h1>
-    <p class="tagline">
-      I work at the intersection of <em>rigorous mathematics</em> and <em>modern AI</em> — building
-      and validating models of complex, uncertain systems, and increasingly drawn to how formal
-      reasoning and probabilistic computation shape the systems we trust.
-    </p>
-    <div class="hero-links">
-      <a href="mailto:ziyez@uw.edu">ziyez@uw.edu</a>
-      <a href="https://www.linkedin.com/in/ziye-zhu" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="#" target="_blank" rel="noopener">GitHub</a>
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Quantitative research · Applied mathematics</p>
+      <h1>Ziye <span class="alt">(Lisa)</span> Zhu</h1>
+      <p class="lede">I build models from real data and test them the way a proof gets tested:
+        <strong>out of sample, net of costs, with the failure modes written down.</strong></p>
+      <ul class="facts">
+        <li>M.S. Applied Mathematics, University of Washington · Dec 2026</li>
+        <li>Quantitative Analyst Intern, Mint Finance · Summer 2026</li>
+        <li>B.A. Mathematics, Wesleyan · Thesis Honors</li>
+        <li>Seattle, WA</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn primary" href="assets/Ziye_Zhu_Resume.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+          Résumé (PDF)</a>
+        <a class="btn" href="https://github.com/Ziye-o" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ziye-zhu" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          LinkedIn</a>
+        <a class="btn" href="mailto:ziyez@uw.edu">ziyez@uw.edu</a>
+      </div>
     </div>
+
+    <aside class="hero-card" aria-label="Example result">
+      <p class="eyebrow">What I mean by rigor</p>
+      <div class="stat"><span class="big">0.72</span><span class="vs">OOS Sharpe · net of 20 bp</span></div>
+      <p>Cross-anomaly allocation, 1974–2016. The in-sample number looks better. The walk-forward number is the one I'd defend.</p>
+      <div class="bars" role="img" aria-label="Sharpe ratios: equal-weight benchmark 0.79, best in-sample 0.91, walk-forward out-of-sample 0.72">
+        <div class="bar"><span>EW benchmark</span><span class="track"><span class="fill" style="width:79%;display:block"></span></span><span class="v">0.79</span></div>
+        <div class="bar"><span>Best in-sample</span><span class="track"><span class="fill" style="width:91%;display:block"></span></span><span class="v">0.91</span></div>
+        <div class="bar hl"><span>Walk-forward OOS</span><span class="track"><span class="fill" style="width:72%;display:block"></span></span><span class="v">0.72</span></div>
+      </div>
+      <a href="projects/cross-anomaly-allocation.html">Why that gap matters →</a>
+    </aside>
   </div>
 </header>
 
-<section id="about" class="no-rule">
+<section id="approach">
   <div class="wrap">
-    <h2 class="section-title">About</h2>
-    <div class="about-body">
-      <p>
-        I'm a Master's student in Computational &amp; Applied Mathematics at the University of
-        Washington, and a graduate of Wesleyan University (B.A. Mathematics, Thesis Honors). My
-        training is in dynamical systems, statistics, and optimization — the kind of mathematics
-        that asks what structure survives under transformation, and how to prove it.
-      </p>
-      <p>
-        More recently, I've been applying that same instinct — build a model, validate it
-        rigorously, ask what breaks it — to problems in quantitative modeling and, increasingly,
-        to the mathematical foundations underneath modern AI: probabilistic computation, formal
-        verification, and how we build systems whose reasoning we can actually trust.
-      </p>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">How I work</p>
+        <h2>Proof habits, applied to data</h2>
+      </div>
+      <p>Math olympiad training and an ergodic-theory thesis taught me to distrust results I can't break. I bring the same habit to every model.</p>
+    </div>
+    <div class="method">
+      <div class="step">
+        <div class="n">01</div>
+        <h3>State the claim precisely</h3>
+        <p>Write down the objective, the information set, and what would count as failure before touching a backtest.</p>
+        <p class="proof"><span>In practice</span>Strategy config fixed up front: net-Sharpe objective, monthly rebalance, no look-ahead, 20 bp costs.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h3>Validate out of sample</h3>
+        <p>Walk-forward selection, sensitivity grids and robust standard errors — not a single flattering specification.</p>
+        <p class="proof"><span>In practice</span>33 walk-forward test blocks; Newey–West HAC t-stats; 9×7 parameter grid plus cost and filter sweeps.</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h3>Report what breaks</h3>
+        <p>Every project ends with where the result stops holding: decay, regime dependence, data limits, model assumptions.</p>
+        <p class="proof"><span>In practice</span>Chosen parameters averaged Sharpe 1.24 in training and 0.74 out of sample — reported, not hidden.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="research">
+<section id="work">
   <div class="wrap">
-    <h2 class="section-title">Research &amp; Projects</h2>
-
-    <div class="entry">
-      <div class="entry-head">
-        <div class="entry-title">Honors Thesis — Ergodic Theory</div>
-        <div class="entry-meta">Wesleyan University · 2024–2025</div>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h2>Projects with code and write-ups</h2>
       </div>
-      <div class="entry-sub">Dynamical systems · measure-theoretic structure</div>
-      <div class="entry-desc">
-        Structured a year-long, open-ended research problem into a defined thesis, unifying two
-        theoretical frameworks to characterize a previously unformalized structure in dynamical
-        systems. Presented the work through weekly proof discussions and a departmental talk.
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter" aria-pressed="true" data-filter="all">All</button>
+        <button class="filter" aria-pressed="false" data-filter="quant">Quant research</button>
+        <button class="filter" aria-pressed="false" data-filter="computing">Scientific computing</button>
+        <button class="filter" aria-pressed="false" data-filter="ai">Math × AI</button>
       </div>
     </div>
 
-    <div class="entry">
-      <div class="entry-head">
-        <div class="entry-title">Statistical Modeling of Complex Systems</div>
-        <div class="entry-meta">2025 – Present</div>
-      </div>
-      <div class="entry-sub">Python · systematic signal research · out-of-sample validation</div>
-      <div class="entry-desc">
-        A series of independent projects applying rigorous, hypothesis-driven modeling to
-        noisy, high-dimensional systems — using financial markets as the testing ground.
-        <ul>
-          <li>Built and validated a systematic allocation framework across 11 market signals, using out-of-sample stress-testing rather than in-sample fit to judge results.</li>
-          <li>Replicated and extended commodity carry strategies across energy &amp; chemical futures, integrating multiple independent data sources and running parameter sensitivity analysis to separate genuine signal from overfitting.</li>
-        </ul>
+    <div class="projects">
+
+      <article class="project feature" data-lane="quant">
+        <a class="thumb" href="projects/cross-anomaly-allocation.html" aria-hidden="true" tabindex="-1">
+          <img class="contain" src="assets/img/anomaly-walkforward.png" alt="" loading="lazy">
+        </a>
+        <div class="body">
+          <div class="tags"><span class="tag lane">Quant research</span><span class="tag">Python</span><span class="tag">Walk-forward</span><span class="tag">Portfolio construction</span></div>
+          <h3><a href="projects/cross-anomaly-allocation.html">Cross-Anomaly Allocation with Signal-Based Selection</a></h3>
+          <p class="desc">Monthly rotation across 11 equity anomaly spreads (1974–2016) using rolling z-score signals, inverse-volatility weighting and correlation pruning — then stress-tested with walk-forward parameter selection and overfitting diagnostics.</p>
+          <p class="result">Walk-forward OOS Sharpe <b>0.72</b> net of costs across <b>33</b> test blocks; <b>73%</b> of blocks positive.</p>
+          <div class="links">
+            <a href="projects/cross-anomaly-allocation.html">Case study →</a>
+            <a href="https://github.com/Ziye-o/Cross-Anomaly-Allocation-with-Signal-Based-Selection-and-Risk-Adjustment" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-lane="quant">
+        <a class="thumb" href="projects/china-factor-replication.html" aria-hidden="true" tabindex="-1">
+          <img class="contain" src="assets/img/china-rolling-t.png" alt="" loading="lazy">
+        </a>
+        <div class="body">
+          <div class="tags"><span class="tag lane">Quant research</span><span class="tag">Replication</span><span class="tag">Factor models</span></div>
+          <h3><a href="projects/china-factor-replication.html">Size and Value in China — Replication &amp; Extension</a></h3>
+          <p class="desc">Replicates Liu, Stambaugh &amp; Yuan (2019, JFE) CH-3 factor statistics, then extends the sample to 2025 with spanning regressions and subperiod stability tests.</p>
+          <p class="result">Value factor mean <b>1.11%/mo</b>, HAC t = <b>4.82</b>; matches the paper's sample and correlation structure.</p>
+          <div class="links">
+            <a href="projects/china-factor-replication.html">Case study →</a>
+            <a href="https://github.com/Ziye-o/Replication-Project-of-Paper-Size-and-Value-in-China-A-China-Tailored-Factor-Framework-" target="_blank" rel="noopener">Code</a>
+            <a href="https://github.com/Ziye-o/Replication-Project-of-Paper-Size-and-Value-in-China-A-China-Tailored-Factor-Framework-/blob/main/literature_review_and_replication_analysis.pdf" target="_blank" rel="noopener">Report (PDF)</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-lane="quant">
+        <a class="thumb" href="projects/futures-hedging.html" aria-hidden="true" tabindex="-1">
+          <img class="contain" src="assets/img/hedge-ratios.png" alt="" loading="lazy">
+        </a>
+        <div class="body">
+          <div class="tags"><span class="tag lane">Quant research</span><span class="tag">Risk</span><span class="tag">Futures</span></div>
+          <h3><a href="projects/futures-hedging.html">Dynamic Futures Hedging</a></h3>
+          <p class="desc">Static OLS vs. rolling OLS vs. EWMA hedge ratios for an S&amp;P 500 position with index futures, compared on effectiveness, turnover and cost.</p>
+          <p class="result">Volatility cut from <b>19.5%</b> to <b>4.6%</b>; the simplest hedge won once turnover was priced in.</p>
+          <div class="links">
+            <a href="projects/futures-hedging.html">Case study →</a>
+            <a href="https://github.com/Ziye-o/erdos-project" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-lane="computing">
+        <a class="thumb" href="projects/adaptive-therapy.html" aria-hidden="true" tabindex="-1">
+          <img class="contain" src="assets/img/therapy-comparison.png" alt="" loading="lazy">
+        </a>
+        <div class="body">
+          <div class="tags"><span class="tag lane">Scientific computing</span><span class="tag">ODEs</span><span class="tag">Control</span></div>
+          <h3><a href="projects/adaptive-therapy.html">Drug Resistance Under Adaptive Chemotherapy</a></h3>
+          <p class="desc">Lotka–Volterra ODE model of sensitive vs. resistant tumor cells under four dosing policies, including a feedback controller, with equilibrium analysis.</p>
+          <p class="result">Adaptive dosing delays resistance takeover <b>~6×</b> (day 29–33 vs. day 5 under max dose).</p>
+          <div class="links">
+            <a href="projects/adaptive-therapy.html">Case study →</a>
+            <a href="https://github.com/Ziye-o/adaptive-chemotherapy-modeling" target="_blank" rel="noopener">Code</a>
+            <a href="https://github.com/Ziye-o/adaptive-chemotherapy-modeling/blob/main/paper.pdf" target="_blank" rel="noopener">Paper (PDF)</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-lane="computing">
+        <a class="thumb" href="projects/computational-notebook.html" aria-hidden="true" tabindex="-1">
+          <img src="assets/img/cn-spiral.png" alt="" loading="lazy">
+        </a>
+        <div class="body">
+          <div class="tags"><span class="tag lane">Scientific computing</span><span class="tag">PDEs</span><span class="tag">Spectral methods</span></div>
+          <h3><a href="projects/computational-notebook.html">Computational Notebook: PDEs to Stochastic Control</a></h3>
+          <p class="desc">Four numerical studies: quantum oscillator eigenproblems, a 2-D Navier–Stokes vorticity solver, FFT/Chebyshev reaction–diffusion, and a Hamilton–Jacobi–Bellman solver.</p>
+          <p class="result">Same PDE solved with <b>3</b> linear-algebra backends to check they agree — and explain where they don't.</p>
+          <div class="links">
+            <a href="projects/computational-notebook.html">Case study →</a>
+            <a href="https://github.com/Ziye-o/Computational-Notebook" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project feature" data-lane="ai">
+        <div class="thumb" style="background:#1b1917;display:flex;align-items:center;padding:28px;min-height:220px">
+          <pre style="margin:0;font:13px/1.7 var(--mono);color:#d8d2c7;white-space:pre-wrap"><span style="color:#8a847b">-- the gap between a proof and a formal proof</span>
+<span style="color:#e39a80">theorem</span> step_k (h : P k) : P (k+1) := <span style="color:#e39a80">by</span>
+  <span style="background:#4a3d00;color:#ffe27a;padding:0 4px;border-radius:3px">sorry</span></pre>
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag lane">Math × AI</span><span class="tag">Lean 4</span><span class="tag">In progress</span></div>
+          <h3>AI-Assisted Proof in Lean</h3>
+          <p class="desc">An independent study of where language models help — and fail — at closing <code>sorry</code> placeholders in formal proofs, starting from the sorryDB benchmark. Moving from reading to a working demo.</p>
+          <p class="result"><span class="todo">Add: demo link + one concrete finding when ready</span></p>
+          <div class="links"><a href="#now">Status →</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Experience</p>
+        <h2>Industry &amp; teaching</h2>
       </div>
     </div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <div class="entry-title">Quantitative Investment Research</div>
-        <div class="entry-meta">Lenovo Capital &amp; Incubator Group · 2025</div>
+    <div class="timeline">
+      <div class="role">
+        <div class="when">Jun – Aug 2026</div>
+        <div>
+          <h3>Quantitative Analyst Intern</h3>
+          <div class="org">Mint Finance</div>
+          <ul>
+            <li><span class="todo">Add: what you built (model / pipeline / analysis)</span></li>
+            <li><span class="todo">Add: data scale + tools (e.g. rows, assets, Python/SQL)</span></li>
+            <li><span class="todo">Add: outcome — a number or a decision it informed</span></li>
+          </ul>
+        </div>
       </div>
-      <div class="entry-sub">Applied research · pre-IPO valuation modeling</div>
-      <div class="entry-desc">
-        Built multi-factor valuation and regulatory-risk models to evaluate pre-IPO companies,
-        and comparative frameworks to assess cross-exchange listing feasibility.
+      <div class="role">
+        <div class="when">2025</div>
+        <div>
+          <h3>Quantitative Investment Research</h3>
+          <div class="org">Lenovo Capital &amp; Incubator Group</div>
+          <ul>
+            <li>Built multi-factor valuation and regulatory-risk models to evaluate pre-IPO companies.</li>
+            <li>Designed comparative frameworks to assess cross-exchange listing feasibility.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="when">Undergraduate</div>
+        <div>
+          <h3>Course Assistant, Calculus II · Math Workshop Tutor</h3>
+          <div class="org">Two years of teaching proofs and problem solving</div>
+          <p>Led weekly problem sessions and grading for Calculus II, and tutored at the math workshop for two years — explaining the same idea three different ways until it lands.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="background">
+  <div class="wrap cols">
+    <div>
+      <p class="eyebrow">Education</p>
+      <div class="edu-item">
+        <h3>University of Washington</h3>
+        <div class="meta">M.S. Applied Mathematics · <span>expected Dec 2026</span></div>
+        <div class="meta">Optimization (AMATH 515), Trading Systems (CFRM 522), numerical PDEs, scientific computing</div>
+      </div>
+      <div class="edu-item">
+        <h3>Wesleyan University</h3>
+        <div class="meta">B.A. Mathematics, Thesis Honors · <span>2025</span></div>
+        <div class="meta">Honors thesis in ergodic theory: unified two frameworks to characterize a previously unformalized structure in measure-preserving dynamical systems; presented in a departmental talk.</div>
+      </div>
+      <div class="edu-item">
+        <h3>Math olympiad training</h3>
+        <div class="meta">Where the proof habit started.</div>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow">Toolkit</p>
+      <div class="skill-group">
+        <h4>Languages &amp; tools</h4>
+        <div class="pills"><span class="pill">Python</span><span class="pill">pandas / NumPy / SciPy</span><span class="pill">statsmodels</span><span class="pill">R</span><span class="pill">MATLAB</span><span class="pill">Jupyter</span><span class="pill">Git</span><span class="pill">Lean 4</span></div>
+      </div>
+      <div class="skill-group">
+        <h4>Quant &amp; statistics</h4>
+        <div class="pills"><span class="pill">Backtesting</span><span class="pill">Walk-forward validation</span><span class="pill">Factor models</span><span class="pill">HAC inference</span><span class="pill">Risk &amp; hedging</span><span class="pill">Time series</span></div>
+      </div>
+      <div class="skill-group">
+        <h4>Applied math</h4>
+        <div class="pills"><span class="pill">Optimization</span><span class="pill">Dynamical systems</span><span class="pill">ODE / PDE numerics</span><span class="pill">Spectral methods</span><span class="pill">Stochastic control</span><span class="pill">Measure theory</span></div>
       </div>
     </div>
   </div>
@@ -236,75 +312,63 @@
 
 <section id="now">
   <div class="wrap">
-    <h2 class="section-title">Currently Exploring</h2>
-    <div class="now-grid">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Now · Fall 2026</p>
+        <h2>What I'm working on</h2>
+      </div>
+    </div>
+    <div class="now">
       <div class="now-item">
-        <div class="now-dot"></div>
-        <div>
-          <h3>Formalized mathematics in Lean</h3>
-          <p>Prompted by the launch of the Palomar registry, thinking through what it would take to formalize the core theorem of my honors thesis — starting small, scoped to one result rather than the whole proof.</p>
-        </div>
+        <div class="status">Building</div>
+        <h3>A Lean demo on AI-assisted proof</h3>
+        <p>I learned mathematics through writing proofs and taught it the same way. Lean's <code>sorry</code> marks exactly the step that isn't justified yet — I'm testing how far current models get at closing those gaps, using sorryDB as the starting point.</p>
       </div>
       <div class="now-item">
-        <div class="now-dot"></div>
-        <div>
-          <h3>Probabilistic computation &amp; generative modeling</h3>
-          <p>Reading into diffusion-based language models and parallel decoding — the connection between denoising stochastic processes and the invariant-measure, mixing-time ideas from my dynamical systems background.</p>
-        </div>
-      </div>
-      <div class="now-item">
-        <div class="now-dot"></div>
-        <div>
-          <h3>AI methods in measurement &amp; assessment</h3>
-          <p>Curious about how AI/ML techniques are reshaping psychometrics — evaluating model behavior with the same rigor classically applied to human measurement.</p>
-        </div>
+        <div class="status">Researching</div>
+        <h3>Making the anomaly strategy hold up</h3>
+        <p>The next question after the first backtest: can a smaller, less correlated set of 2–3 anomalies keep the out-of-sample Sharpe while cutting turnover?</p>
       </div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2 class="section-title">Skills</h2>
-    <div class="skills-row">
-      <span class="pill">Python</span>
-      <span class="pill">R</span>
-      <span class="pill">MATLAB</span>
-      <span class="pill">Mathematical Statistics</span>
-      <span class="pill">Optimization</span>
-      <span class="pill">Dynamical Systems</span>
-      <span class="pill">PDEs</span>
-      <span class="pill">Machine Learning</span>
-      <span class="pill">Numerical Methods</span>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <h2 class="section-title">Get in Touch</h2>
-    <div class="about-body">
-      <p>
-        I'm always glad to talk about dynamical systems, formal verification, probabilistic
-        modeling, or anything at the boundary of math and AI research. Reach me at
-        <a href="mailto:ziyez@uw.edu">ziyez@uw.edu</a>.
-      </p>
+<section class="contact" id="contact">
+  <div class="wrap narrow">
+    <p class="eyebrow">Contact</p>
+    <h2>Open to full-time roles</h2>
+    <p>Quantitative research, data science and analytical roles where models have to be right, not just fit. Based in Seattle, open to the West Coast.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="mailto:ziyez@uw.edu">Email me</a>
+      <a class="btn" href="assets/Ziye_Zhu_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/ziye-zhu" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div class="foot-row">
-      <div>Ziye Zhu · Seattle, WA</div>
-      <div class="foot-links">
-        <a href="mailto:ziyez@uw.edu">Email</a>
-        <a href="https://www.linkedin.com/in/ziye-zhu" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="#" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
+    <span>© 2026 Ziye Zhu · Seattle, WA</span>
+    <span><a href="https://github.com/Ziye-o" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ziye-zhu" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:ziyez@uw.edu">Email</a></span>
   </div>
 </footer>
 
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.filter');
+    var cards = document.querySelectorAll('.project');
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-filter');
+        buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        cards.forEach(function (c) {
+          c.hidden = !(f === 'all' || c.getAttribute('data-lane') === f);
+          c.classList.toggle('feature', f === 'all' && c.dataset.feature !== undefined);
+        });
+      });
+    });
+    cards.forEach(function (c) { if (c.classList.contains('feature')) c.dataset.feature = ''; });
+  })();
+</script>
 </body>
 </html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drug Resistance Under Adaptive Chemotherapy — Ziye Zhu</title>
+<meta name="description" content="A Lotka–Volterra ODE model comparing four chemotherapy dosing strategies and their effect on the evolution of drug resistance.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Drug Resistance Under Adaptive Chemotherapy — Ziye Zhu">
+<meta property="og:description" content="A Lotka–Volterra ODE model comparing four chemotherapy dosing strategies and their effect on the evolution of drug resistance.">
+<meta property="og:image" content="https://ziye-o.github.io/assets/img/therapy-comparison.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Ziye Zhu</a>
+    <div class="nav-links">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="cv" href="../assets/Ziye_Zhu_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap narrow">
+  <div class="crumb"><a href="../index.html#work">← All projects</a></div>
+  <header class="p-hero">
+    <p class="eyebrow">Scientific computing · Mathematical modeling</p>
+    <h1>Drug Resistance Under Adaptive Chemotherapy</h1>
+    <p class="lede">Maximum-dose chemotherapy kills sensitive tumor cells fastest — and in doing so removes the competition that was holding resistant cells back. I built a small ODE model to test how much adaptive, feedback-controlled dosing delays that takeover.</p>
+    <div class="meta-row"><div><b>Model</b>Two-population Lotka–Volterra ODE</div><div><b>Stack</b>Python · SciPy · matplotlib</div><div><b>Date</b>June 2026</div></div>
+    <div class="hero-actions"><a class="btn primary" href="https://github.com/Ziye-o/adaptive-chemotherapy-modeling" target="_blank" rel="noopener">Code</a><a class="btn" href="https://github.com/Ziye-o/adaptive-chemotherapy-modeling/blob/main/paper.pdf" target="_blank" rel="noopener">Paper (PDF)</a></div>
+  </header>
+  <div class="kpis"><div class="kpi"><div class="v">Day 5</div><div class="l">Resistant cells exceed 90% under max dose</div></div><div class="kpi"><div class="v">Day 29–33</div><div class="l">Same threshold under adaptive dosing</div></div><div class="kpi"><div class="v">~6×</div><div class="l">Delay in resistance takeover</div></div><div class="kpi"><div class="v">500</div><div class="l">Days simulated per strategy</div></div></div>
+  <article class="prose">
+
+<h2>The model</h2>
+<p>Drug-sensitive cells <code>S</code> and drug-resistant cells <code>R</code> share a carrying capacity <code>K</code>. Resistant cells pay a fitness cost (<code>r_R &lt; r_S</code>) but are far less affected by the drug (<code>d_R ≪ d_S</code>); a small mutation rate <code>μ</code> converts sensitive to resistant.</p>
+<div class="eq">dS/dt = r_S·S·(1 − N/K) − d_S·C(t)·S − μ·S
+dR/dt = r_R·R·(1 − N/K) − d_R·C(t)·R + μ·S        N = S + R,  C(t) ∈ [0, 1]</div>
+<p>The paper derives the equilibria and their stability, which is what makes the dosing comparison interpretable rather than just a simulation.</p>
+
+<h2>Four dosing policies</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Strategy</th><th>Dose rule C(t)</th></tr></thead><tbody><tr><td>No treatment</td><td>0</td></tr><tr><td>Maximum tolerated dose</td><td>1 always</td></tr><tr><td>Intermittent adaptive</td><td>on when N ≥ 0.75K, off when N ≤ 0.50K</td></tr><tr><td>Continuous adaptive</td><td>clip(3·(N − 0.50K), 0, 1) — proportional feedback</td></tr></tbody></table></div>
+
+<h2>Results</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Strategy</th><th>Burden, day 500</th><th>Resistant %, day 500</th><th>Day resistant > 90%</th></tr></thead><tbody><tr><td>No treatment</td><td>1.000</td><td>41.2%</td><td>never</td></tr><tr><td>Maximum dose</td><td>0.800</td><td>100%</td><td>5</td></tr><tr class="hl"><td>Intermittent adaptive</td><td>0.800</td><td>100%</td><td>33</td></tr><tr class="hl"><td>Continuous adaptive</td><td>0.812</td><td>100%</td><td>29</td></tr></tbody></table></div>
+<figure><div class="plate"><img src="../assets/img/therapy-dynamics.png" alt="Tumor population dynamics under four dosing strategies" loading="lazy"></div><figcaption>Sensitive and resistant populations under each policy.</figcaption></figure>
+<figure><div class="plate"><img src="../assets/img/therapy-dose.png" alt="Adaptive dose signals over time" loading="lazy"></div><figcaption>Dose schedules generated by the two adaptive controllers.</figcaption></figure>
+
+<h2>Where it breaks</h2>
+<div class="callout">
+<ul>
+<li>Every treated tumor eventually becomes fully resistant here — adaptive dosing <em>delays</em> rather than prevents it.</li>
+<li>Well-mixed tumor: no spatial structure, no clonal architecture, no immune response.</li>
+<li>Resistance is binary, and dose is applied directly (no pharmacokinetics).</li>
+<li>Parameters are qualitatively realistic, not calibrated to a specific cancer; no formal sensitivity analysis yet — the obvious next step.</li>
+</ul>
+</div>
+
+  </article>
+  <div class="next">
+    <div><span>Previous</span><a href="futures-hedging.html">Dynamic Futures Hedging</a></div>
+    <div style="text-align:right"><span>Next</span><a href="computational-notebook.html">Computational Notebook: PDEs to Stochastic Control</a></div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ziye Zhu · Seattle, WA</span>
+    <span><a href="https://github.com/Ziye-o" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ziye-zhu" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:ziyez@uw.edu">Email</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Size and Value in China — Replication & Extension — Ziye Zhu</title>
+<meta name="description" content="Replication of Liu, Stambaugh & Yuan (2019, JFE) CH-3 factor statistics, extended to 2025 with spanning regressions and stability tests.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Size and Value in China — Replication & Extension — Ziye Zhu">
+<meta property="og:description" content="Replication of Liu, Stambaugh & Yuan (2019, JFE) CH-3 factor statistics, extended to 2025 with spanning regressions and stability tests.">
+<meta property="og:image" content="https://ziye-o.github.io/assets/img/china-rolling-t.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Ziye Zhu</a>
+    <div class="nav-links">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="cv" href="../assets/Ziye_Zhu_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap narrow">
+  <div class="crumb"><a href="../index.html#work">← All projects</a></div>
+  <header class="p-hero">
+    <p class="eyebrow">Quant research · CFRM 522, University of Washington</p>
+    <h1>Size and Value in China — Replication & Extension</h1>
+    <p class="lede">Liu, Stambaugh &amp; Yuan (2019) argue China needs its own factor model: size contaminated by shell value, and value measured by earnings-to-price rather than book-to-market. I replicated their factor statistics, then asked whether the result survives nine more years of data.</p>
+    <div class="meta-row"><div><b>Paper</b>Liu, Stambaugh &amp; Yuan, <i>JFE</i> 2019</div><div><b>Data</b>CH-4 factors, monthly + daily, 2000–2025</div><div><b>Methods</b>OLS · Newey–West HAC · spanning tests</div></div>
+    <div class="hero-actions"><a class="btn primary" href="https://github.com/Ziye-o/Replication-Project-of-Paper-Size-and-Value-in-China-A-China-Tailored-Factor-Framework-" target="_blank" rel="noopener">Code &amp; notebook</a><a class="btn" href="https://github.com/Ziye-o/Replication-Project-of-Paper-Size-and-Value-in-China-A-China-Tailored-Factor-Framework-/blob/main/literature_review_and_replication_analysis.pdf" target="_blank" rel="noopener">Report (PDF)</a></div>
+  </header>
+  <div class="kpis"><div class="kpi"><div class="v">204</div><div class="l">Months in replication window — matches paper</div></div><div class="kpi"><div class="v">4.82</div><div class="l">HAC t-stat of value factor mean, 2000–2016</div></div><div class="kpi"><div class="v">312</div><div class="l">Months in extended sample, to Dec 2025</div></div><div class="kpi"><div class="v">8.17</div><div class="l">t-stat of VMG spanning alpha, full sample</div></div></div>
+  <article class="prose">
+
+<h2>Why this paper</h2>
+<p>In China, the smallest listed firms carry <strong>shell value</strong>: listing is scarce, so a weak company is worth something as a reverse-merger vehicle. That makes naive size factors mix operating risk with shell pricing. The paper drops the bottom 30% by market cap, builds value from earnings-to-price, and shows the resulting CH-3 model (market, size SMB, value VMG) prices Chinese returns better than an imported Fama–French model. A fourth factor, PMO, captures turnover-driven sentiment.</p>
+
+<h2>Replication: 2000–2016</h2>
+<p>I used constructed factor returns from the Mingshi Investment Management database, which follows the paper's methodology. All t-statistics use Newey–West HAC standard errors with 4 lags.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Factor</th><th>Mean (%/mo)</th><th>Std. dev.</th><th>t-stat</th><th>Corr MKT</th><th>Corr SMB</th><th>Corr VMG</th></tr></thead><tbody><tr><td>MKT</td><td>0.70</td><td>8.12</td><td>1.02</td><td>1.00</td><td>0.16</td><td>−0.30</td></tr><tr><td>SMB</td><td>0.82</td><td>4.68</td><td>2.52</td><td>0.16</td><td>1.00</td><td>−0.66</td></tr><tr class="hl"><td>VMG</td><td>1.11</td><td>3.79</td><td>4.82</td><td>−0.30</td><td>−0.66</td><td>1.00</td></tr></tbody></table></div>
+<p>The sample window and size match the paper exactly (N = 204). Correlation signs and magnitudes match the paper's Table 3 qualitatively — small positive MKT–SMB, moderate negative MKT–VMG, strongly negative SMB–VMG. Mean returns are close but not identical (MKT 0.70 vs. 0.66 in the paper), which I attribute to data vintage rather than method.</p>
+<figure><div class="plate"><img src="../assets/img/china-corr.png" alt="Correlation heatmap of MKT, SMB and VMG" loading="lazy"></div><figcaption>CH-3 factor correlations, 2000–2016.</figcaption></figure>
+
+<h2>Extension 1 — Are the three factors distinct?</h2>
+<p>If a factor can be reproduced by the other two, it adds nothing. Regressing each factor on the other two over the full 2000–2025 sample:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Regression</th><th>α (monthly)</th><th>95% CI</th><th>t(α)</th><th>R²</th></tr></thead><tbody><tr><td>MKT ~ SMB + VMG</td><td>1.27%</td><td>[0.21%, 2.34%]</td><td>2.34</td><td>0.10</td></tr><tr><td>SMB ~ MKT + VMG</td><td>1.19%</td><td>[0.73%, 1.65%]</td><td>5.09</td><td>0.35</td></tr><tr class="hl"><td>VMG ~ MKT + SMB</td><td>1.33%</td><td>[1.01%, 1.64%]</td><td>8.17</td><td>0.40</td></tr></tbody></table></div>
+<p>All three intercepts are positive and significant: each factor carries a return dimension the others don't span.</p>
+<figure><div class="plate"><img src="../assets/img/china-spanning.png" alt="Spanning regression alphas with confidence intervals" loading="lazy"></div><figcaption>Spanning-regression intercepts with 95% confidence intervals.</figcaption></figure>
+
+<h2>Extension 2 — Is sentiment (PMO) something new?</h2>
+<p>Regressing PMO on the CH-3 factors leaves an alpha of <strong>0.74% per month (t = 3.56)</strong> with R² of only 0.055. The turnover factor is essentially orthogonal to size and value — consistent with the paper's case for a fourth factor.</p>
+
+<h2>Where it breaks</h2>
+<figure><div class="plate"><img src="../assets/img/china-rolling-t.png" alt="Rolling 60-month t-statistic of alpha" loading="lazy"></div><figcaption>Rolling 60-month HAC t-statistic of the spanning alpha. Significance is strong through the mid-2010s and fades after.</figcaption></figure>
+<div class="callout">
+<h3>Limits of this replication</h3>
+<ul>
+<li><strong>Factor-level data only.</strong> I did not have stock-level data, so I did not rebuild portfolio sorts or the 30% shell filter — I test the factors, not their construction.</li>
+<li><strong>Time variation.</strong> Subperiod means and the rolling t-statistic show weaker premia after 2016; a full-sample average hides that.</li>
+</ul>
+</div>
+<figure><div class="plate"><img src="../assets/img/china-subperiod.png" alt="Subperiod factor means" loading="lazy"></div><figcaption>Factor means by subperiod with HAC 95% intervals.</figcaption></figure>
+
+  </article>
+  <div class="next">
+    <div><span>Previous</span><a href="cross-anomaly-allocation.html">Cross-Anomaly Allocation with Signal-Based Selection</a></div>
+    <div style="text-align:right"><span>Next</span><a href="futures-hedging.html">Dynamic Futures Hedging</a></div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ziye Zhu · Seattle, WA</span>
+    <span><a href="https://github.com/Ziye-o" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ziye-zhu" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:ziyez@uw.edu">Email</a></span>
+  </div>
+</footer>
+</body>
+</html>
