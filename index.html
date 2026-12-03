@@ -2,54 +2,298 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ziye (Lisa) Zhu | Information Science &amp; Mathematics</title>
-<meta name="description" content="Ziye Zhu studies collaborative knowledge production, information infrastructures, contributor credit, and information representation and reuse.">
+<title>Ziye (Lisa) Zhu | Almost Everywhere</title>
+<meta name="description" content="Ziye (Lisa) Zhu — mathematics, information science, and culture, organized by Littlewood's three principles of real analysis.">
 <meta name="author" content="Ziye Zhu"><meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://ziye-o.github.io/">
-<meta property="og:title" content="Ziye (Lisa) Zhu | Research"><meta property="og:description" content="How we record information can influence what we discover next."><meta property="og:type" content="website"><meta property="og:url" content="https://ziye-o.github.io/"><meta property="og:image" content="https://ziye-o.github.io/assets/og.png"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Ziye (Lisa) Zhu | Almost Everywhere"><meta property="og:description" content="Every set is nearly a finite union of intervals. Every function is nearly continuous. Every convergent sequence is nearly uniformly convergent."><meta property="og:type" content="website"><meta property="og:url" content="https://ziye-o.github.io/"><meta property="og:image" content="https://ziye-o.github.io/assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1b1917;--soft:#57524b;--faint:#716b63;--paper:#faf8f4;--alt:#f1ede5;--card:#fff;--accent:#8a3a2a;--wash:#f5e6df;--rule:#e2dcd1;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-@media(prefers-color-scheme:dark){:root{--ink:#ece7df;--soft:#bcb5ac;--faint:#aaa297;--paper:#161412;--alt:#211e1a;--card:#1c1a17;--accent:#e39a80;--wash:#33241e;--rule:#3a342e}}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans)}a{color:var(--accent);text-decoration:none;text-underline-offset:4px}a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.18;margin:0;color:var(--ink)}p{margin:0 0 1em}.wrap{max-width:1040px;padding:0 26px;margin:auto}.narrow{max-width:790px}.eyebrow{font:12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}.nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}.brand{font:600 19px var(--serif);color:var(--ink)}.navlinks{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}.navlinks a{color:var(--soft)}.hero{padding:76px 0 58px}.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:52px;align-items:center}.hero h1{font-size:clamp(38px,6vw,62px);letter-spacing:-.035em;margin:0 0 20px}.hero h1 i{font-weight:400;color:var(--faint)}.lede{font-size:21px;line-height:1.5;color:var(--ink);margin-bottom:18px}.intro{color:var(--soft);max-width:620px}.meta{font-size:14px;color:var(--faint);margin:22px 0}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500}.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}.btn:hover{border-color:var(--accent);text-decoration:none}.note{border:1px solid var(--rule);border-radius:12px;background:var(--card);padding:25px}.note h2{font-size:24px;margin-bottom:14px}.note p{font-size:15px;color:var(--soft)}.note .question{font:19px/1.45 var(--serif);color:var(--ink);margin:0}.flow{margin-top:22px;display:grid;gap:8px}.node{border:1px solid var(--rule);background:var(--paper);padding:10px 12px;border-radius:5px;font-size:13px;text-align:center}.node.em{border-color:var(--accent);color:var(--accent)}.arrow{text-align:center;color:var(--faint);font-size:17px;line-height:1}.figurecaption{font-size:12px!important;color:var(--faint)!important;margin:12px 0 0!important}section{padding:58px 0;border-top:1px solid var(--rule)}.sectionhead{margin-bottom:26px}.sectionhead h2{font-size:32px;letter-spacing:-.025em}.sectionhead p{color:var(--soft);max-width:700px;margin:10px 0 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.project{border:1px solid var(--rule);background:var(--card);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:12px}.project h3{font-size:23px}.project p{color:var(--soft);margin:0}.status{font:11px/1.4 var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.07em}.project .link{font-size:14px;font-weight:600;margin-top:auto;padding-top:6px}.detail{scroll-margin-top:80px}.detail h3{font-size:24px;margin:28px 0 12px}.detail p,.detail li{color:var(--soft)}.detail ul{padding-left:20px}.detail li{padding-bottom:7px}.detail .question{font:22px/1.45 var(--serif);color:var(--ink);border-left:2px solid var(--accent);padding:0 0 0 16px;margin:18px 0 24px}.diagram{display:grid;grid-template-columns:1fr 36px 1fr;align-items:center;gap:12px;padding:20px;border:1px solid var(--rule);border-radius:10px;background:var(--card);margin:22px 0 8px}.diagram .block{background:var(--alt);border:1px solid var(--rule);border-radius:5px;padding:16px;font:14px/1.5 var(--sans)}.diagram .block strong{display:block;margin-bottom:8px}.diagram .highlight{background:var(--wash);color:var(--accent);border-radius:4px;padding:6px 8px;margin:8px 0;display:block}.caption{font-size:13px;color:var(--faint);margin-bottom:24px}.sources{font-size:14px;border-top:1px solid var(--rule);padding-top:18px;margin-top:24px}.sources a{overflow-wrap:anywhere}.timeline{display:grid;gap:0}.row{display:grid;grid-template-columns:165px 1fr;gap:22px;padding:18px 0;border-bottom:1px solid var(--rule)}.row:last-child{border-bottom:none}.row .date{font:12px/1.6 var(--mono);color:var(--faint)}.row h3{font-size:20px;margin-bottom:4px}.row p{color:var(--soft);margin:0}.worklinks{display:grid;gap:12px}.worklinks a{border-bottom:1px solid var(--rule);padding:9px 0;font-weight:500}.footer{border-top:1px solid var(--rule);padding:26px 0;color:var(--faint);font-size:13px}.footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.subtle{font-size:14px;color:var(--faint)}@media(max-width:760px){.hero-grid,.grid{grid-template-columns:1fr;gap:22px}.hero{padding:46px 0}.wrap{padding:0 18px}.nav .wrap{flex-wrap:wrap;gap:6px;padding-top:12px;padding-bottom:12px}.navlinks{gap:14px;font-size:13px}.row{grid-template-columns:1fr;gap:4px}.diagram{grid-template-columns:1fr;gap:8px}.diagram .arrow{transform:rotate(90deg)}section{padding:40px 0}html{scroll-padding-top:115px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{
+  --ink:#141823;--soft:#4a5162;--faint:#7a8191;
+  --paper:#f6f4ee;--alt:#ecE9e0;--card:#fbfaf6;--rule:#d9d5ca;--grid:rgba(35,64,160,.06);
+  --accent:#2340a0;--wash:#e3e8f6;--eps:#b8432b;
+  --i1:#2340a0;--i2:#3f7a5c;--i3:#9a6a1c;--i4:#6b4a8f;
+  --serif:'EB Garamond',Garamond,Georgia,serif;--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+@media(prefers-color-scheme:dark){:root{
+  --ink:#e8e9ee;--soft:#b4b9c6;--faint:#8a90a0;
+  --paper:#0f1219;--alt:#171b24;--card:#141823;--rule:#2a3040;--grid:rgba(143,168,255,.06);
+  --accent:#93a9ff;--wash:#1c2440;--eps:#f08a6e;
+  --i1:#93a9ff;--i2:#8cc8a8;--i3:#e0b56a;--i4:#c3a6e6}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none;text-underline-offset:4px}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;margin:0;color:var(--ink)}
+p{margin:0 0 1em}
+.wrap{max-width:1060px;padding:0 28px;margin:auto}.narrow{max-width:780px}
+.label{font:12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:0 0 12px}
+.label b{color:var(--accent);font-weight:500}
+em.eps,.eps{color:var(--eps);font-style:normal}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font:500 21px var(--serif);color:var(--ink)}.brand:hover{text-decoration:none}
+.navlinks{display:flex;gap:22px;flex-wrap:wrap;font:13px var(--mono)}
+.navlinks a{color:var(--soft)}.navlinks a:hover{color:var(--accent);text-decoration:none}
+.navlinks .cv{color:var(--paper);background:var(--ink);padding:4px 12px;border-radius:3px}
+
+/* hero */
+.hero{padding:84px 0 64px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:1px solid var(--rule)}
+.hero h1{font-size:clamp(46px,7.5vw,88px);letter-spacing:-.02em;margin:0 0 8px;font-weight:400}
+.hero h1 i{color:var(--faint)}
+.hero .sub{font:italic 400 clamp(22px,2.6vw,28px)/1.35 var(--serif);color:var(--soft);margin:0 0 40px;max-width:720px}
+.principles{list-style:none;padding:0;margin:0 0 36px;display:grid;gap:0;border-top:1px solid var(--ink);max-width:860px}
+.principles li{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.principles .n{font:500 28px var(--serif);color:var(--accent)}
+.principles .s{font:400 clamp(19px,2.2vw,24px)/1.35 var(--serif)}
+.principles .s i{color:var(--accent)}
+.principles .go{font:12px var(--mono);color:var(--faint);white-space:nowrap}
+.hero .intro{max-width:640px;color:var(--soft);font-size:16.5px}
+.meta{font:13px/1.7 var(--mono);color:var(--faint);margin:22px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:3px;padding:8px 15px;font:500 13px var(--mono)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}.btn.primary:hover{background:var(--accent);color:var(--paper)}
+
+/* sections */
+section{padding:76px 0;border-bottom:1px solid var(--rule)}
+.thm{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;margin-bottom:40px}
+.thm h2{font-size:clamp(32px,4.2vw,46px);letter-spacing:-.015em;margin-bottom:14px}
+.thm h2 i{color:var(--accent)}
+.thm .gloss{color:var(--soft);font-size:16.5px;max-width:520px}
+.thm .math{font:13px/1.6 var(--mono);color:var(--faint);border-left:2px solid var(--accent);padding-left:12px;margin:0 0 18px}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font:12px/1.5 var(--mono);color:var(--faint);margin-top:8px}
+
+/* I: intervals */
+.intervals{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.iv{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--c);padding:22px 22px 20px;border-radius:2px}
+.iv .tag{font:12px var(--mono);color:var(--c);margin-bottom:8px}
+.iv h3{font-size:25px;margin-bottom:10px}
+.iv p{color:var(--soft);font-size:15px;margin:0 0 10px}
+.iv ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}.iv li{margin-bottom:5px}
+.iv a.more{font:500 13px var(--mono);display:inline-block;margin-top:8px}
+
+/* II: path */
+.path{position:relative;margin-left:8px;border-left:1.5px solid var(--ink)}
+.pt{position:relative;display:grid;grid-template-columns:130px 1fr;gap:20px;padding:0 0 26px 26px}
+.pt::before{content:"";position:absolute;left:-6px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+.pt.jump::before{background:var(--eps);border-color:var(--eps)}
+.pt .d{font:12px/1.9 var(--mono);color:var(--faint)}
+.pt h3{font-size:21px;margin-bottom:3px}
+.pt p{color:var(--soft);margin:0;font-size:15px}
+.pt:last-child{padding-bottom:0}
+.lusin{margin-top:34px;padding:20px 22px;background:var(--wash);border-radius:2px;font:italic 400 21px/1.45 var(--serif);color:var(--ink)}
+
+/* III: converging */
+.notes{display:grid;gap:22px}
+.note{background:var(--card);border:1px solid var(--rule);padding:28px;border-radius:2px}
+.note .n{font:12px var(--mono);color:var(--accent);margin-bottom:8px}
+.note h3{font-size:28px;margin-bottom:10px}
+.note .q{font:italic 400 20px/1.45 var(--serif);color:var(--ink);border-left:2px solid var(--accent);padding-left:14px;margin:12px 0 18px}
+.note p,.note li{color:var(--soft);font-size:15.5px}
+.note h4{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:20px 0 8px}
+.note ul{padding-left:18px;margin:0 0 10px}.note li{margin-bottom:6px}
+.limit{margin-top:30px;text-align:center;font:400 clamp(22px,2.8vw,30px)/1.35 var(--serif)}
+.limit small{display:block;font:12px var(--mono);color:var(--faint);margin-bottom:8px;letter-spacing:.1em;text-transform:uppercase}
+.subtle{font-size:13.5px;color:var(--faint)}
+.sources{font-size:13.5px;border-top:1px solid var(--rule);padding-top:14px;margin-top:16px}
+
+/* epsilon */
+#epsilon{background:var(--alt)}
+.eps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ep{border:1px dashed var(--eps);padding:20px;border-radius:2px;background:var(--paper)}
+.ep .x{font:12px var(--mono);color:var(--eps);margin-bottom:6px}
+.ep h3{font-size:21px;margin-bottom:8px}
+.ep p{color:var(--soft);font-size:14.5px;margin:0}
+
+/* work + pub */
+.worklinks{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.worklinks a{border-bottom:1px solid var(--rule);padding:12px 0;font:400 19px var(--serif);color:var(--ink);display:flex;justify-content:space-between;gap:10px}
+.worklinks a span{font:12px var(--mono);color:var(--faint);white-space:nowrap;padding-top:4px}
+.worklinks a:hover{color:var(--accent);text-decoration:none}
+.pub{font-size:15px;color:var(--soft);margin-top:36px}
+.contact h2{font-size:clamp(30px,4vw,42px);margin-bottom:12px}
+.contact p{color:var(--soft)}
+.footer{padding:26px 0;color:var(--faint);font:12px var(--mono)}
+.footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:820px){
+  .thm,.intervals,.eps-grid,.worklinks{grid-template-columns:1fr}
+  .thm{gap:24px}
+  .principles li{grid-template-columns:44px 1fr}.principles .go{display:none}
+  .pt{grid-template-columns:1fr;gap:2px}
+  .hero{padding:52px 0 44px}section{padding:52px 0}.wrap{padding:0 18px}
+  .navlinks a:not(.cv){display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Main navigation"><div class="wrap"><a class="brand" href="#top">Ziye Zhu</a><div class="navlinks"><a href="#research">Research</a><a href="#experience">About</a><a href="#work">Quantitative work</a><a href="#contact">Contact</a><a href="assets/Ziye_Zhu_CV.pdf">CV</a></div></div></nav>
-<header class="hero" id="top"><div class="wrap hero-grid"><div>
-<p class="eyebrow">Information science · Mathematics</p><h1>Ziye <i>(Lisa)</i> Zhu</h1>
-<p class="lede">How we record information can influence what we discover next.</p>
-<p class="intro">My research interests lie in collaborative knowledge production and information infrastructures. I study formal mathematics as a setting in which to understand how communities record intellectual work and how information can be made useful in new contexts.</p>
-<p class="intro">I am particularly interested in contributor credit and information representation. Over time, I hope to extend these questions to scientific software and participatory online culture.</p>
-<p class="meta">University of Washington · M.S. Applied and Computational Mathematics (expected December 2026)<br>Wesleyan University · B.A. Mathematics, Thesis Honors; minor in Dance<br>Seattle, Washington</p>
-<div class="actions"><a class="btn primary" href="#research">Research projects</a><a class="btn" href="mailto:ziyez@uw.edu">Email</a><a class="btn" href="https://github.com/Ziye-o">GitHub</a><a class="btn" href="https://www.linkedin.com/in/ziye-zhu">LinkedIn</a><a class="btn" href="assets/Ziye_Zhu_CV.pdf">CV (PDF)</a></div>
-</div><aside class="note"><p class="eyebrow">Research question</p><h2>Information and collective creativity</h2><p class="question">How do communities decide what intellectual work deserves recognition? How does the way they organize knowledge shape what comes next?</p><div class="flow" aria-label="Conceptual model of collaborative knowledge production"><div class="node">Collaborative intellectual work</div><div class="arrow" aria-hidden="true">↓</div><div class="node em">Information records &amp; representations</div><div class="arrow" aria-hidden="true">↓</div><div class="node">Recognition and subsequent reuse</div></div><p class="figurecaption">Conceptual research framework, not measured results.</p></aside></div></header>
+<nav class="nav" aria-label="Main navigation"><div class="wrap"><a class="brand" href="#top">Ziye Zhu</a><div class="navlinks"><a href="#one">I · Intervals</a><a href="#two">II · Path</a><a href="#three">III · Converging</a><a href="#epsilon">ε</a><a href="#work">Work</a><a class="cv" href="assets/Ziye_Zhu_CV.pdf">CV</a></div></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<p class="label"><b>Almost everywhere</b> · mathematics · information · culture</p>
+<h1>Ziye <i>(Lisa)</i> Zhu</h1>
+<p class="sub">Littlewood said that measure theory is less wild than it looks: almost everything is almost nice. I use his three principles to organize what I work on.</p>
+<ol class="principles">
+<li><span class="n">I.</span><span class="s">Every set is <i>nearly</i> a finite union of intervals.</span><a class="go" href="#one">what I work on →</a></li>
+<li><span class="n">II.</span><span class="s">Every function is <i>nearly</i> continuous.</span><a class="go" href="#two">how I got here →</a></li>
+<li><span class="n">III.</span><span class="s">Every convergent sequence is <i>nearly</i> uniformly convergent.</span><a class="go" href="#three">where it is going →</a></li>
+</ol>
+<p class="intro">I study how communities record and credit intellectual work, using formal mathematics as my setting. I came to this question through proofs, dance, architecture, and quantitative finance. The exceptions, the set of small measure, are listed on this page too, in <a href="#epsilon">ε</a>.</p>
+<p class="meta">M.S. Applied &amp; Computational Mathematics, University of Washington (Dec 2026)<br>B.A. Mathematics, Thesis Honors; minor in Dance, Wesleyan University<br>Seattle, Washington</p>
+<div class="actions"><a class="btn primary" href="mailto:ziyez@uw.edu">ziyez@uw.edu</a><a class="btn" href="https://github.com/Ziye-o">GitHub</a><a class="btn" href="https://www.linkedin.com/in/ziye-zhu">LinkedIn</a><a class="btn" href="assets/Ziye_Zhu_CV.pdf">CV (PDF)</a></div>
+</div></header>
+
 <main>
-<section id="research"><div class="wrap"><div class="sectionhead"><p class="eyebrow">Current research</p><h2>Two questions about information</h2></div><div class="grid">
-<article class="project"><div class="status">Independent research · in progress</div><h3>Information Records and Contributor Credit</h3><p>AI disclosure and review in Lean’s Mathlib. I examine how public review records describe the intellectual work behind formal mathematical contributions.</p><a class="link" href="#mathlib-review">Research note →</a></article>
-<article class="project"><div class="status">Proposed study · exploratory</div><h3>Information Representation and Reuse</h3><p>Can making a useful idea more explicit change where it is used? I want to study the representation of mathematical knowledge through the extraction of standalone lemmas.</p><a class="link" href="#information-reuse">Research note →</a></article>
-</div></div></section>
-<section id="mathlib-review" class="detail"><div class="wrap narrow"><p class="eyebrow">Research note 01 · Independent study</p><div class="sectionhead"><h2>AI Disclosure and Review in Lean’s Mathlib</h2><p>Information records and contributor credit</p></div>
-<p class="question">How do information practices shape the recognition of intellectual contributions as AI changes the division of labor in collaborative knowledge production?</p>
-<p>Lean can check whether a formal proof establishes its statement. This does not settle whether a result belongs in a shared library or who deserves credit for it. In Mathlib, contributors discuss these questions in public GitHub reviews, but much of that information is kept separately from the library itself.</p>
-<div class="diagram" role="group" aria-label="A conceptual comparison of information records"><div class="block"><strong>Development records</strong>PR descriptions<br>Review discussions<br>AI-use disclosures</div><div class="arrow" aria-hidden="true">→</div><div class="block"><strong>Library record</strong>Verified mathematical code<br>Documentation<br>Commit attribution</div></div><p class="caption">Illustration of where different information may be recorded; not an empirical finding.</p>
-<h3>What I have started</h3><p>I have begun a small exploratory review of six merged Mathlib PRs: three with the LLM-generated label and three without. The goal is to identify what can be learned from these records and what requires further investigation. This is a pilot, not a representative sample.</p>
-<h3>Next steps</h3><ul><li>Compare PRs by label status while accounting for submission size, mathematical area, and author experience.</li><li>Examine the information reviewers request and the work involved in resolving their questions.</li><li>Follow adopted suggestions into the library and compare their documented attribution.</li><li>Read firsthand accounts from contributors and reviewers beyond the PR record.</li></ul><p class="subtle">The LLM-generated label is a disclosure indicator, not proof that unlabeled submissions were made without AI. Review duration also does not directly measure labor.</p>
-<div class="sources"><strong>Public research sources</strong><p><a href="https://github.com/leanprover-community/mathlib4/pulls">Mathlib pull requests</a> · <a href="https://mathlib.org/contribute/index.html#use-of-ai">AI-use guidance</a> · <a href="https://mathlib.org/contribute/pr-review.html">Review guide</a></p></div>
-</div></section>
-<section id="information-reuse" class="detail"><div class="wrap narrow"><p class="eyebrow">Research note 02 · Proposed study</p><div class="sectionhead"><h2>Information Representation and Reuse</h2></div><p class="question">How does the way information is presented affect its use in new contexts?</p>
-<p>At the UW Math AI Lab, I became interested in the step that connects an unfinished proof to an existing mathematical result. Sometimes the information needed is already there; the challenge is recognizing its relevance. I began to see the reorganization of information as a form of knowledge creation in its own right.</p>
-<div class="diagram" role="group" aria-label="Conceptual example of a lemma extracted from a proof"><div class="block"><strong>Inside a proof</strong>Argument A<span class="highlight">Useful intermediate idea</span>Conclusion</div><div class="arrow" aria-hidden="true">→</div><div class="block"><strong>Standalone lemma</strong><span class="highlight">Named, independently available idea</span>Potential use in proofs B and C</div></div><p class="caption">A schematic example of changing the representation of information, not observed reuse data.</p>
-<h3>Working hypothesis</h3><p>Extracted lemmas may be reused across mathematical areas more frequently than comparable lemmas introduced independently. I would use Mathlib’s PR history and dependency graphs to examine this possibility, considering how lemmas are named and documented. Cross-area reuse is an observable indicator of subsequent use, not a direct measure of discovery.</p>
-<h3>A note on intuition</h3><p>I also think about this through cooking. The same ingredients can become quite different dishes depending on how they are prepared. In a similar way, changing the representation of information may make a useful connection easier to recognize. This is an idea I want to explore, rather than a result I claim to have established.</p></div></section>
-<section id="experience"><div class="wrap"><div class="sectionhead"><p class="eyebrow">Background</p><h2>Research and education</h2></div><div class="timeline">
-<div class="row"><div class="date">2026–present</div><div><h3>UW Math AI Lab</h3><p>Mathematical Taste project. I examine model reasoning on functional-equation problems and am setting up a pilot on proof completion with open-weight models.</p></div></div>
-<div class="row"><div class="date">2025–2026</div><div><h3>University of Washington</h3><p>M.S. Applied and Computational Mathematics. Computational methods and scientific modeling.</p></div></div>
-<div class="row"><div class="date">2019–2025</div><div><h3>Wesleyan University</h3><p>B.A. Mathematics, Thesis Honors; minor in Dance. Undergraduate thesis in ergodic theory, advised by Han Li. Math Workshop tutoring and course assistance.</p></div></div>
-<div class="row"><div class="date">2022–2023</div><div><h3>Columbia University GSAPP</h3><p>Study away in architecture, The Shape of Two Cities: New York/Paris.</p></div></div>
-<div class="row"><div class="date">2020</div><div><h3>Polymath Jr. REU</h3><p>Mentor-led research group on the cohomology of Grassmannians, mentored by Victor Reiner.</p></div></div>
+<!-- I -->
+<section id="one"><div class="wrap">
+<div class="thm"><div>
+<p class="label"><b>Principle I</b> · what I work on</p>
+<h2>A finite union of <i>intervals</i></h2>
+<p class="math">For every measurable E with m(E) &lt; ∞ and every ε &gt; 0, there are finitely many intervals I₁,…,Iₙ with m(E △ ⋃Iₖ) &lt; ε.</p>
+<p class="gloss">My interests look scattered. Up to a small error, they fit into four intervals.</p>
 </div>
-<div class="sectionhead" style="margin-top:48px"><p class="eyebrow">Publication</p></div><p>Victor Reiner and members of the 2020 Polymath Jr. “q-binomials and the Grassmannian” group (including Ziye Zhu). 2022. “Filtering Cohomology of Ordinary and Lagrangian Grassmannians.” <i>Involve: A Journal of Mathematics</i>, 15(2), 271–288.</p></div></section>
-<section id="work"><div class="wrap"><div class="sectionhead"><p class="eyebrow">Earlier and parallel work</p><h2>Quantitative research &amp; scientific computing</h2><p>Selected projects from my existing portfolio. The original technical write-ups and code remain available.</p></div><div class="worklinks"><a href="https://ziye-o.github.io/projects/cross-anomaly-allocation.html">Cross-Anomaly Allocation with Signal-Based Selection →</a><a href="https://ziye-o.github.io/projects/china-factor-replication.html">Size and Value in China — Replication &amp; Extension →</a><a href="https://ziye-o.github.io/projects/futures-hedging.html">Dynamic Futures Hedging →</a><a href="https://ziye-o.github.io/projects/adaptive-therapy.html">Drug Resistance Under Adaptive Chemotherapy →</a><a href="https://ziye-o.github.io/projects/computational-notebook.html">Computational Notebook: PDEs to Stochastic Control →</a></div><p style="margin-top:20px"><a class="btn" id="portfolio" href="quant.html">Original quantitative portfolio</a></p></div></section>
-<section id="contact"><div class="wrap narrow"><p class="eyebrow">Contact</p><div class="sectionhead"><h2>Let's talk about research</h2><p>I welcome conversations about information infrastructures, mathematical knowledge, and collective creativity.</p></div><div class="actions"><a class="btn primary" href="mailto:ziyez@uw.edu">ziyez@uw.edu</a><a class="btn" href="https://github.com/Ziye-o">GitHub</a><a class="btn" href="https://www.linkedin.com/in/ziye-zhu">LinkedIn</a><a class="btn" href="assets/Ziye_Zhu_CV.pdf">CV (PDF)</a></div></div></section>
-</main><footer class="footer"><div class="wrap"><span>© 2026 Ziye Zhu</span><span>Seattle, WA · <a href="#top">Back to top ↑</a></span></div></footer>
+<figure aria-label="A set on the real line approximated by four intervals, with a few small leftover pieces">
+<svg viewBox="0 0 520 150" role="img">
+<line x1="10" y1="90" x2="510" y2="90" stroke="currentColor" stroke-width="1.2" style="color:var(--ink)"/>
+<g font-family="IBM Plex Mono, monospace" font-size="12">
+<rect x="30" y="80" width="110" height="20" fill="var(--i1)" opacity=".9"/><text x="85" y="70" text-anchor="middle" fill="var(--i1)">I₁ knowledge</text>
+<rect x="160" y="80" width="80" height="20" fill="var(--i2)" opacity=".9"/><text x="200" y="70" text-anchor="middle" fill="var(--i2)">I₂ life sci.</text>
+<rect x="265" y="80" width="120" height="20" fill="var(--i3)" opacity=".9"/><text x="325" y="70" text-anchor="middle" fill="var(--i3)">I₃ culture</text>
+<rect x="405" y="80" width="80" height="20" fill="var(--i4)" opacity=".9"/><text x="445" y="70" text-anchor="middle" fill="var(--i4)">I₄ quant</text>
+<g fill="var(--eps)"><circle cx="150" cy="90" r="2.5"/><circle cx="252" cy="90" r="2"/><circle cx="395" cy="90" r="2.5"/><circle cx="497" cy="90" r="2"/></g>
+<text x="300" y="132" text-anchor="middle" fill="var(--eps)">ε: the pieces that don't fit (see below)</text>
+</g></svg>
+<figcaption>Fig. 1. E ≈ I₁ ∪ I₂ ∪ I₃ ∪ I₄, with a remainder of small measure.</figcaption>
+</figure></div>
+
+<div class="intervals">
+<article class="iv" style="--c:var(--i1)"><div class="tag">I₁ · mathematical knowledge &amp; AI</div><h3>How mathematics gets recorded</h3><p>How do formal libraries such as Lean's Mathlib shape what mathematics gets made, and who gets credit for it, now that AI tools are part of the work?</p><ul><li>AI disclosure and review in Mathlib (independent research)</li><li>Mathematical Taste project, UW Math AI Lab</li><li>Littlewood's three principles, and what makes an approximation good enough</li></ul><a class="more" href="#three">Research notes →</a></article>
+<article class="iv" style="--c:var(--i2)"><div class="tag">I₂ · life sciences</div><h3>Viruses, cancer, and resistance</h3><p>I read about virus and cancer research with the Schiffer Group's reading group at Fred Hutch. Before that, I built an ODE model of how adaptive chemotherapy delays drug resistance.</p><ul><li>Fred Hutch reading group (from Dec 2026)</li><li>Cancer modeling coursework, UW</li></ul><a class="more" href="projects/adaptive-therapy.html">Adaptive therapy model →</a></article>
+<article class="iv" style="--c:var(--i3)"><div class="tag">I₃ · culture</div><h3>The American dream, read closely</h3><p>I started thinking about "culture" early: Larry Clark's <i>Tulsa</i> in high school, Eiko Otake's dance course at Wesleyan. Now I'm reading Ursula K. Le Guin for her anti-violence thread. I'm also asking what "fake it till you make it" means to someone who arrived from somewhere else.</p><ul><li>Le Guin and her influences: Hugo, Tolstoy, Woolf, Calvino, Lao Tzu</li><li>A question I keep returning to: AI &amp; love</li></ul></article>
+<article class="iv" style="--c:var(--i4)"><div class="tag">I₄ · quantitative modeling</div><h3>Models that are tested out of sample</h3><p>Factor models, anomaly allocation, futures hedging, and stochastic control. I learned this work at Mint Finance, Lenovo Capital, and in UW's computational finance courses.</p><a class="more" href="#work">Selected projects →</a></article>
+</div>
+</div></section>
+
+<!-- II -->
+<section id="two"><div class="wrap">
+<div class="thm"><div>
+<p class="label"><b>Principle II</b> · how I got here · Lusin</p>
+<h2>A path that is <i>nearly</i> continuous</h2>
+<p class="math">For every measurable f on [a,b] and every ε &gt; 0, there is a closed F with m([a,b]∖F) &lt; ε such that f restricted to F is continuous.</p>
+<p class="gloss">On paper my path jumps from math to dance to architecture to finance. Remove a small set and it becomes one curve: a continual search for connection points between myself and the world.</p>
+</div>
+<figure aria-label="A function with a few jumps; after removing small neighborhoods of the jumps it is continuous">
+<svg viewBox="0 0 520 170" role="img"><g fill="none" stroke-width="2">
+<path d="M15 130 C60 120 80 100 110 95" stroke="var(--ink)"/>
+<path d="M130 70 C170 62 200 80 235 75" stroke="var(--ink)"/>
+<path d="M255 110 C290 100 320 60 360 55" stroke="var(--ink)"/>
+<path d="M380 40 C420 36 460 30 505 22" stroke="var(--ink)"/>
+<g stroke="var(--eps)" stroke-dasharray="3 3" stroke-width="1.2"><path d="M110 95 L130 70"/><path d="M235 75 L255 110"/><path d="M360 55 L380 40"/></g>
+</g>
+<g fill="var(--eps)" opacity=".18"><rect x="110" y="150" width="20" height="8"/><rect x="235" y="150" width="20" height="8"/><rect x="360" y="150" width="20" height="8"/></g>
+<line x1="10" y1="150" x2="510" y2="150" stroke="var(--rule)"/>
+<g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--faint)"><text x="40" y="146">proofs</text><text x="160" y="146">dance · cities</text><text x="280" y="146">markets</text><text x="410" y="146">knowledge</text></g>
+</svg>
+<figcaption>Fig. 2. The jumps (red) sit in a set of small measure. Off it, f is continuous.</figcaption>
+</figure></div>
+
+<div class="path">
+<div class="pt"><div class="d">high school</div><div><h3>Olympiad training; Benford's law</h3><p>Math olympiad training. My math paper proved Benford's law and applied it to fraud detection. I also hand-sawed a wooden sculpture in the shape of the distribution. My IB Extended Essay was on Larry Clark's <i>Tulsa</i>.</p></div></div>
+<div class="pt"><div class="d">2019–2025</div><div><h3>Wesleyan University</h3><p>B.A. Mathematics with Thesis Honors; minor in Dance. Thesis in ergodic theory, advised by Han Li. Tutor at the Math Workshop, course assistant for Calculus II, and teaching apprentice for Probability. Learning to write proofs from PhD students and a professor is where my interest in the essence of mathematics began.</p></div></div>
+<div class="pt"><div class="d">2020</div><div><h3>Polymath Jr. REU</h3><p>Research group on the cohomology of Grassmannians, mentored by Victor Reiner. Published in <i>Involve</i> (2022).</p></div></div>
+<div class="pt jump"><div class="d">2022–2023</div><div><h3>Columbia GSAPP · New York / Paris</h3><p>Architecture study away, The Shape of Two Cities. In "Drawing to Gather" I used play dough and step-by-step game design to help children and adults communicate. I studied shapelessness: how something intangible takes a shape.</p></div></div>
+<div class="pt jump"><div class="d">industry</div><div><h3>Lenovo Capital · Mint Finance</h3><p>Portfolio management work with financial statements and pre-IPO regulatory filings. Later, a quantitative analyst internship (2026).</p></div></div>
+<div class="pt"><div class="d">2025–2026</div><div><h3>University of Washington</h3><p>M.S. Applied &amp; Computational Mathematics. Optimization, networks and combinatorial optimization, cancer modeling, and computational finance. Joined the UW Math AI Lab.</p></div></div>
+<div class="pt"><div class="d">2026 →</div><div><h3>Information science</h3><p>How communities record and credit intellectual work, as AI changes who does what.</p></div></div>
+</div>
+<p class="lusin">The red dots are the jumps. Each one looked like a change of direction. Looking back, each was the same question asked in a new place.</p>
+</div></section>
+
+<!-- III -->
+<section id="three"><div class="wrap">
+<div class="thm"><div>
+<p class="label"><b>Principle III</b> · where it is going · Egorov</p>
+<h2><i>Nearly</i> uniform convergence</h2>
+<p class="math">If fₙ → f pointwise a.e. on a set of finite measure, then for every ε &gt; 0 there is a set A with m(A) &lt; ε such that fₙ → f uniformly off A.</p>
+<p class="gloss">Each of my current projects converges at its own pace. Outside a small set, they converge together on one question.</p>
+</div>
+<figure aria-label="A sequence of curves converging to a limit curve except on a small shaded set">
+<svg viewBox="0 0 520 170" role="img">
+<rect x="412" y="10" width="56" height="140" fill="var(--eps)" opacity=".1"/>
+<g fill="none" stroke-width="1.4">
+<path d="M10 95.0 L14 97.4 L18 99.8 L22 102.2 L26 104.5 L30 106.8 L34 109.0 L38 111.1 L42 113.0 L46 114.9 L50 116.6 L54 118.2 L58 119.6 L62 120.8 L66 121.9 L70 122.7 L74 123.4 L78 123.8 L82 124.1 L86 124.1 L90 124.0 L94 123.6 L98 123.0 L102 122.2 L106 121.2 L110 119.9 L114 118.5 L118 116.9 L122 115.0 L126 113.0 L130 110.9 L134 108.5 L138 106.1 L142 103.5 L146 100.7 L150 97.9 L154 95.0 L158 92.0 L162 88.9 L166 85.8 L170 82.6 L174 79.5 L178 76.3 L182 73.2 L186 70.2 L190 67.1 L194 64.2 L198 61.4 L202 58.6 L206 56.0 L210 53.5 L214 51.2 L218 49.0 L222 47.1 L226 45.3 L230 43.7 L234 42.3 L238 41.1 L242 40.2 L246 39.5 L250 39.1 L254 38.8 L258 38.9 L262 39.1 L266 39.6 L270 40.4 L274 41.4 L278 42.6 L282 44.1 L286 45.8 L290 47.7 L294 49.8 L298 52.1 L302 54.5 L306 57.2 L310 60.0 L314 63.0 L318 66.1 L322 69.3 L326 72.6 L330 76.0 L334 79.4 L338 83.0 L342 86.5 L346 90.0 L350 93.6 L354 97.1 L358 100.6 L362 104.0 L366 107.4 L370 110.6 L374 113.8 L378 116.7 L382 119.4 L386 121.8 L390 123.8 L394 125.2 L398 125.8 L402 125.3 L406 123.7 L410 120.8 L414 116.5 L418 111.0 L422 104.8 L426 98.4 L430 92.6 L434 88.2 L438 85.7 L442 85.5 L446 87.6 L450 91.6 L454 97.0 L458 103.1 L462 109.0 L466 114.2 L470 118.3 L474 121.0 L478 122.5 L482 122.9 L486 122.3 L490 121.0 L494 119.2 L498 117.0 L502 114.7 L506 112.1 L510 109.5" stroke="var(--faint)" opacity=".4"/>
+<path d="M10 95.0 L14 95.9 L18 96.8 L22 97.7 L26 98.6 L30 99.4 L34 100.2 L38 101.0 L42 101.7 L46 102.3 L50 102.9 L54 103.4 L58 103.8 L62 104.2 L66 104.5 L70 104.6 L74 104.7 L78 104.7 L82 104.6 L86 104.3 L90 104.0 L94 103.6 L98 103.1 L102 102.4 L106 101.7 L110 100.9 L114 100.0 L118 99.0 L122 97.9 L126 96.7 L130 95.5 L134 94.1 L138 92.7 L142 91.3 L146 89.8 L150 88.3 L154 86.7 L158 85.1 L162 83.4 L166 81.8 L170 80.1 L174 78.5 L178 76.9 L182 75.2 L186 73.7 L190 72.1 L194 70.6 L198 69.2 L202 67.8 L206 66.5 L210 65.3 L214 64.1 L218 63.1 L222 62.1 L226 61.3 L230 60.6 L234 60.0 L238 59.5 L242 59.1 L246 58.8 L250 58.7 L254 58.7 L258 58.8 L262 59.1 L266 59.5 L270 60.0 L274 60.7 L278 61.5 L282 62.4 L286 63.4 L290 64.5 L294 65.8 L298 67.1 L302 68.6 L306 70.1 L310 71.8 L314 73.5 L318 75.3 L322 77.1 L326 79.0 L330 81.0 L334 82.9 L338 85.0 L342 87.0 L346 89.0 L350 91.1 L354 93.1 L358 95.2 L362 97.2 L366 99.1 L370 101.0 L374 102.9 L378 104.7 L382 106.5 L386 108.1 L390 109.7 L394 111.2 L398 112.6 L402 114.0 L406 115.1 L410 116.0 L414 116.3 L418 115.0 L422 110.8 L426 102.3 L430 89.7 L434 76.1 L438 67.1 L442 67.3 L446 76.6 L450 90.5 L454 103.6 L458 112.4 L462 117.0 L466 118.7 L470 118.8 L474 118.4 L478 117.7 L482 116.9 L486 116.0 L490 115.0 L494 114.0 L498 112.9 L502 111.8 L506 110.7 L510 109.6" stroke="var(--faint)" opacity=".6"/>
+<path d="M10 95.0 L14 95.2 L18 95.3 L22 95.5 L26 95.6 L30 95.8 L34 95.9 L38 96.0 L42 96.0 L46 96.1 L50 96.1 L54 96.0 L58 96.0 L62 95.9 L66 95.8 L70 95.6 L74 95.4 L78 95.1 L82 94.8 L86 94.4 L90 94.0 L94 93.6 L98 93.1 L102 92.6 L106 92.0 L110 91.4 L114 90.7 L118 90.0 L122 89.3 L126 88.5 L130 87.8 L134 86.9 L138 86.1 L142 85.2 L146 84.3 L150 83.4 L154 82.5 L158 81.6 L162 80.7 L166 79.8 L170 78.9 L174 78.0 L178 77.1 L182 76.2 L186 75.4 L190 74.6 L194 73.8 L198 73.1 L202 72.4 L206 71.8 L210 71.2 L214 70.6 L218 70.1 L222 69.7 L226 69.3 L230 69.0 L234 68.8 L238 68.6 L242 68.5 L246 68.5 L250 68.5 L254 68.6 L258 68.8 L262 69.1 L266 69.4 L270 69.9 L274 70.3 L278 70.9 L282 71.5 L286 72.2 L290 73.0 L294 73.8 L298 74.7 L302 75.6 L306 76.6 L310 77.6 L314 78.7 L318 79.9 L322 81.0 L326 82.2 L330 83.4 L334 84.7 L338 86.0 L342 87.2 L346 88.5 L350 89.8 L354 91.1 L358 92.4 L362 93.7 L366 95.0 L370 96.2 L374 97.4 L378 98.6 L382 99.8 L386 100.9 L390 102.0 L394 103.1 L398 104.1 L402 105.0 L406 105.9 L410 106.8 L414 107.6 L418 108.3 L422 108.9 L426 109.0 L430 105.0 L434 87.1 L438 61.0 L442 61.3 L446 88.2 L450 106.8 L454 111.6 L458 112.2 L462 112.3 L466 112.3 L470 112.2 L474 112.1 L478 112.0 L482 111.8 L486 111.6 L490 111.3 L494 111.0 L498 110.7 L502 110.3 L506 110.0 L510 109.6" stroke="var(--faint)" opacity=".85"/>
+<path d="M10 95.0 L14 94.4 L18 93.9 L22 93.3 L26 92.8 L30 92.2 L34 91.7 L38 91.1 L42 90.6 L46 90.0 L50 89.5 L54 89.0 L58 88.4 L62 87.9 L66 87.4 L70 86.9 L74 86.4 L78 85.9 L82 85.4 L86 84.9 L90 84.5 L94 84.0 L98 83.5 L102 83.1 L106 82.7 L110 82.3 L114 81.9 L118 81.5 L122 81.1 L126 80.7 L130 80.4 L134 80.0 L138 79.7 L142 79.4 L146 79.1 L150 78.8 L154 78.6 L158 78.3 L162 78.1 L166 77.9 L170 77.7 L174 77.5 L178 77.3 L182 77.2 L186 77.1 L190 77.0 L194 76.9 L198 76.9 L202 76.8 L206 76.8 L210 76.8 L214 76.8 L218 76.9 L222 76.9 L226 77.0 L230 77.1 L234 77.2 L238 77.4 L242 77.6 L246 77.7 L250 78.0 L254 78.2 L258 78.4 L262 78.7 L266 79.0 L270 79.3 L274 79.6 L278 80.0 L282 80.3 L286 80.7 L290 81.1 L294 81.5 L298 81.9 L302 82.4 L306 82.8 L310 83.3 L314 83.8 L318 84.3 L322 84.8 L326 85.3 L330 85.8 L334 86.4 L338 86.9 L342 87.5 L346 88.1 L350 88.6 L354 89.2 L358 89.8 L362 90.4 L366 91.0 L370 91.6 L374 92.2 L378 92.8 L382 93.4 L386 94.0 L390 94.6 L394 95.2 L398 95.8 L402 96.4 L406 97.0 L410 97.6 L414 98.2 L418 98.8 L422 99.4 L426 100.0 L430 100.5 L434 101.1 L438 101.6 L442 102.2 L446 102.7 L450 103.2 L454 103.7 L458 104.2 L462 104.7 L466 105.2 L470 105.7 L474 106.1 L478 106.6 L482 107.0 L486 107.4 L490 107.8 L494 108.2 L498 108.5 L502 108.9 L506 109.2 L510 109.6" stroke="var(--accent)" stroke-width="2.4"/>
+</g>
+<g font-family="IBM Plex Mono, monospace" font-size="11"><text x="14" y="58" fill="var(--faint)">f₁</text><text x="14" y="118" fill="var(--accent)">f</text><text x="440" y="164" text-anchor="middle" fill="var(--eps)">A</text></g>
+</svg>
+<figcaption>Fig. 3. fₙ → f uniformly outside A.</figcaption>
+</figure></div>
+
+<div class="notes">
+<article class="note" id="mathlib-review"><div class="n">f₁ · independent research · in progress</div><h3>AI Disclosure and Review in Lean's Mathlib</h3>
+<p class="q">How do information practices shape the recognition of intellectual contributions as AI changes the division of labor in collaborative knowledge production?</p>
+<p>Lean can check whether a formal proof establishes its statement. It cannot decide whether a result belongs in a shared library, or who deserves credit for it. In Mathlib, contributors discuss these questions in public GitHub reviews, but much of that information is kept apart from the library itself.</p>
+<p>I have started a small exploratory review of six merged Mathlib PRs: three with the LLM-generated label and three without. This is a pilot, not a representative sample.</p>
+<h4>Next</h4><ul><li>Compare PRs by label status, accounting for size, mathematical area, and author experience.</li><li>Examine the information reviewers request and the work of resolving it.</li><li>Follow adopted suggestions into the library and compare their documented attribution.</li></ul>
+<p class="subtle">The LLM-generated label is a disclosure indicator, not proof that unlabeled submissions were made without AI.</p>
+<div class="sources"><a href="https://github.com/leanprover-community/mathlib4/pulls">Mathlib pull requests</a> · <a href="https://mathlib.org/contribute/index.html#use-of-ai">AI-use guidance</a> · <a href="https://mathlib.org/contribute/pr-review.html">Review guide</a></div></article>
+
+<article class="note" id="information-reuse"><div class="n">f₂ · proposed study · exploratory</div><h3>Information Representation and Reuse</h3>
+<p class="q">How does the way information is presented affect its use in new contexts?</p>
+<p>At the UW Math AI Lab, I became interested in the step that connects an unfinished proof to an existing result. Sometimes the information needed is already there, and the challenge is recognizing that it is relevant. My working hypothesis: lemmas extracted from proofs may be reused across areas more often than comparable lemmas introduced independently. I would test this with Mathlib's PR history and dependency graphs. Cross-area reuse is an observable indicator of later use, not a direct measure of discovery.</p>
+<p>I think about this through cooking too. The same ingredients become different dishes depending on how they are prepared.</p></article>
+
+<article class="note"><div class="n">f₃ · UW Math AI Lab · 2026–</div><h3>Mathematical Taste</h3>
+<p>Do language models recognize progress beyond generating text? I examine model reasoning on functional-equation problems and am setting up a pilot on proof completion with open-weight models.</p></article>
+</div>
+<p class="limit"><small>limit f</small>How the way we record knowledge shapes what we discover next.</p>
+</div></section>
+
+<!-- epsilon -->
+<section id="epsilon"><div class="wrap">
+<div class="thm" style="margin-bottom:28px"><div>
+<p class="label"><b style="color:var(--eps)">ε</b> · the exceptional set</p>
+<h2>Small measure, <i>kept on purpose</i></h2>
+<p class="gloss">Every approximation above leaves a remainder. These are the pieces I don't want to round away.</p>
+</div></div>
+<div class="eps-grid">
+<article class="ep"><div class="x">ε₁ · fiction</div><h3>A novel, and a sister called 午夜</h3><p>Le Guin made me want to write a novel. Its main character is a fictional writer modeled on me, with a dream sister named 午夜 ("Midnight").</p></article>
+<article class="ep"><div class="x">ε₂ · Seattle</div><h3>Learning a city through Grey's Anatomy</h3><p>To immerse myself in Seattle culture, I binge-watched <i>Grey's Anatomy</i>. Fieldwork, of a kind.</p></article>
+<article class="ep"><div class="x">ε₃ · sculpture</div><h3>Benford's law in wood</h3><p>In high school I hand-sawed wood into the shape of the Benford distribution, spray-painted it, and added small plastic figures.</p></article>
+</div>
+</div></section>
+
+<!-- work -->
+<section id="work"><div class="wrap">
+<p class="label"><b>Appendix</b> · quantitative research &amp; scientific computing</p>
+<div class="worklinks">
+<a href="projects/cross-anomaly-allocation.html">Cross-Anomaly Allocation with Signal-Based Selection<span>finance →</span></a>
+<a href="projects/china-factor-replication.html">Size and Value in China: Replication &amp; Extension<span>finance →</span></a>
+<a href="projects/futures-hedging.html">Dynamic Futures Hedging<span>finance →</span></a>
+<a href="projects/adaptive-therapy.html">Drug Resistance Under Adaptive Chemotherapy<span>biology →</span></a>
+<a href="projects/computational-notebook.html">Computational Notebook: PDEs to Stochastic Control<span>numerics →</span></a>
+<a href="quant.html">Original quantitative portfolio<span>archive →</span></a>
+</div>
+<p class="pub"><b>Publication.</b> Victor Reiner and members of the 2020 Polymath Jr. "q-binomials and the Grassmannian" group (including Ziye Zhu). 2022. "Filtering Cohomology of Ordinary and Lagrangian Grassmannians." <i>Involve: A Journal of Mathematics</i>, 15(2), 271–288.</p>
+</div></section>
+
+<section id="contact" class="contact" style="border-bottom:none"><div class="wrap narrow">
+<p class="label"><b>Contact</b></p>
+<h2>Let's talk.</h2>
+<p>About mathematical knowledge, information infrastructures, Le Guin, or Seattle.</p>
+<div class="actions"><a class="btn primary" href="mailto:ziyez@uw.edu">ziyez@uw.edu</a><a class="btn" href="https://github.com/Ziye-o">GitHub</a><a class="btn" href="https://www.linkedin.com/in/ziye-zhu">LinkedIn</a><a class="btn" href="assets/Ziye_Zhu_CV.pdf">CV (PDF)</a></div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap"><span>© 2026 Ziye Zhu · true almost everywhere</span><span>Seattle, WA · <a href="#top">top ↑</a></span></div></footer>
 </body></html>
