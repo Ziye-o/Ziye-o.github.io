@@ -14,8 +14,8 @@
 :root{
   --ink:#242429;--soft:#5c5c63;--faint:#9a9aa0;
   --paper:#ffffff;--alt:#f6f6f5;--card:#f6f6f5;--rule:#ececea;--grid:transparent;
-  --accent:#242429;--on:#fff;--wash:#f6f6f5;--eps:#a8998a;
-  --i1:#242429;--i2:#6e6e74;--i3:#a3a3a8;--i4:#cfcfd2;
+  --accent:#242429;--on:#fff;--wash:#f6f6f5;--eps:#9a9aa0;
+  --i1:#242429;--i2:#242429;--i3:#242429;--i4:#242429;
   --serif:'EB Garamond',Garamond,Georgia,serif;--sans:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;--mono:'Courier Prime','Courier New',Courier,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:30px;color-scheme:light}
@@ -76,7 +76,7 @@ figcaption{font:12px/1.5 var(--mono);color:var(--faint);margin-top:10px}
 .path{position:relative;margin-left:6px;border-left:1px solid var(--ink)}
 .pt{position:relative;display:grid;grid-template-columns:130px 1fr;gap:20px;padding:0 0 30px 28px}
 .pt::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--ink)}
-.pt.jump::before{background:var(--eps);border-color:var(--eps)}
+.pt.jump::before{background:var(--ink);border-color:var(--ink)}
 .pt .d{font:12.5px/1.9 var(--mono);color:var(--faint)}
 .pt h3{font-size:22px;margin-bottom:4px}
 .pt p{color:var(--soft);margin:0;font-size:15px}
@@ -100,7 +100,7 @@ figcaption{font:12px/1.5 var(--mono);color:var(--faint);margin-top:10px}
 /* epsilon */
 .eps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .ep{background:var(--card);border-radius:16px;padding:26px}
-.ep .x{font:12.5px var(--mono);color:var(--eps);margin-bottom:8px}
+.ep .x{font:12.5px var(--mono);color:var(--faint);margin-bottom:8px}
 .ep h3{font-size:22px;margin-bottom:8px}
 .ep p{color:var(--soft);font-size:14.5px;margin:0}
 
@@ -161,7 +161,7 @@ figcaption{font:12px/1.5 var(--mono);color:var(--faint);margin-top:10px}
 <rect rx="10" x="30" y="80" width="110" height="20" fill="var(--i1)" opacity=".9"/><text x="85" y="70" text-anchor="middle" fill="var(--soft)">I₁ knowledge</text>
 <rect rx="10" x="160" y="80" width="80" height="20" fill="var(--i2)" opacity=".9"/><text x="200" y="70" text-anchor="middle" fill="var(--soft)">I₂ life sci.</text>
 <rect rx="10" x="265" y="80" width="120" height="20" fill="var(--i3)" opacity=".9"/><text x="325" y="70" text-anchor="middle" fill="var(--soft)">I₃ culture</text>
-<rect rx="10" x="405" y="80" width="80" height="20" fill="var(--i4)"/><text x="445" y="70" text-anchor="middle" fill="var(--faint)">I₄ quant</text>
+<rect rx="10" x="405" y="80" width="80" height="20" fill="var(--i4)"/><text x="445" y="70" text-anchor="middle" fill="var(--soft)">I₄ quant</text>
 <g fill="var(--eps)"><circle cx="150" cy="90" r="2.5"/><circle cx="252" cy="90" r="2"/><circle cx="395" cy="90" r="2.5"/><circle cx="497" cy="90" r="2"/></g>
 <text x="300" y="132" text-anchor="middle" fill="var(--eps)">ε: the pieces that don't fit (see below)</text>
 </g></svg>
